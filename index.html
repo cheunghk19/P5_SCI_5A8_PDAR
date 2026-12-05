@@ -2,432 +2,476 @@
 <html lang="zh-Hant">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="冰雹探究">
+<meta name="theme-color" content="#1e1b4b">
 <title>冰雹是怎樣形成的？｜五年級科學探究（PDAR）</title>
 <style>
-:root{--P:#2b6cb0;--D:#2f855a;--A:#c05621;--R:#6b46c1;--T:#b7791f;--bg:#f0f7ff;--line:#cbd5e0}
-*{box-sizing:border-box}
-body{margin:0;font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:#1a202c;line-height:1.6}
-header{background:linear-gradient(120deg,#312e81,#4f46e5 60%,#7c3aed);color:#fff;padding:14px 20px;text-align:center}
-header h1{margin:0;font-size:1.8rem}
-header p{margin:4px 0 0;opacity:.92}
-.stepper{display:flex;justify-content:center;align-items:center;gap:6px;flex-wrap:wrap;padding:8px;background:#fff;box-shadow:0 2px 6px rgba(0,0,0,.08);position:sticky;top:0;z-index:9}
-.stepper button.st{border:none;border-radius:14px;padding:5px 12px;cursor:pointer;font-size:.98rem;font-weight:bold;background:#edf2f7;color:#4a5568;min-width:128px;font-family:inherit}
-.stepper button.st b{font-size:1.3rem;margin-right:4px}
-.stepper button.st small{display:block;font-weight:normal;font-size:.75rem}
-.stepper button.locked{opacity:.45;cursor:not-allowed}
-.stepper button.done::after{content:" ✅"}
-.stepper button[data-s=P].active{background:var(--P);color:#fff}
-.stepper button[data-s=D].active{background:var(--D);color:#fff}
-.stepper button[data-s=A].active{background:var(--A);color:#fff}
-.stepper button[data-s=R].active{background:var(--R);color:#fff}
-.stepper button[data-s=T]{background:#fefcbf;color:#744210}
-.stepper button[data-s=T].active{background:var(--T);color:#fff}
-.userbar{display:flex;align-items:center;gap:6px;font-size:.88rem;margin-left:8px;flex-wrap:wrap}
-.who{background:#ebf8ff;border-radius:999px;padding:3px 10px;font-weight:bold;color:#2c5282}
-.tmode{background:#fefcbf;color:#744210;border-radius:999px;padding:3px 10px;font-weight:bold}
-#asBanner{display:none;background:#fefcbf;color:#744210;text-align:center;padding:6px;font-weight:bold}
-main{max-width:1180px;margin:0 auto;padding:16px}
+:root{--P:#2b6cb0;--D:#2f855a;--A:#c05621;--R:#6b46c1;--T:#b7791f;--bg:#eef3fb;--line:#cbd5e0;--side:#1e1b4b}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0}
+body{font-family:"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif;background:var(--bg);color:#1a202c;line-height:1.6;font-size:17px;-webkit-text-size-adjust:100%}
+button,select,label,input[type=range]{touch-action:manipulation}
+button{font-family:inherit}
+#app{display:grid;grid-template-columns:230px 1fr;height:100vh;height:100dvh}
+/* ---------- 左側欄 ---------- */
+aside{background:var(--side);color:#fff;display:flex;flex-direction:column;gap:8px;padding:10px;padding-left:max(10px,env(safe-area-inset-left));overflow-y:auto}
+.brand{font-weight:bold;font-size:1.05rem;display:flex;align-items:center;gap:6px}
+.brand .ico{font-size:1.5rem}
+.who{background:rgba(255,255,255,.12);border-radius:10px;padding:4px 8px;font-size:.85rem}
+.tm{background:#faf089;color:#744210;border-radius:8px;padding:2px 8px;font-size:.78rem;font-weight:bold;display:none;text-align:center}
+.sbtn{display:flex;align-items:center;gap:8px;width:100%;min-height:48px;border-radius:12px;border:none;background:rgba(255,255,255,.07);color:#e2e8f0;font-size:.95rem;padding:6px;cursor:pointer;position:relative;text-align:left}
+.sbtn b{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-size:1.2rem;color:#fff}
+.sbtn[data-s=P] b{background:var(--P)}.sbtn[data-s=D] b{background:var(--D)}.sbtn[data-s=A] b{background:var(--A)}.sbtn[data-s=R] b{background:var(--R)}.sbtn[data-s=T] b{background:var(--T)}
+.sbtn.active{background:#fff;color:#1a202c;font-weight:bold}
+.sbtn.locked{opacity:.4}
+.sbtn.locked::after{content:"🔒";position:absolute;right:6px;font-size:.8rem}
+.sbtn.done::after{content:"✓";position:absolute;right:8px;color:#68d391;font-weight:bold}
+#stageInfo{font-size:.82rem;color:#c3dafe;background:rgba(255,255,255,.06);border-radius:10px;padding:6px 8px}
+#subnav{display:flex;flex-direction:column;gap:4px}
+.sub{border:none;border-radius:10px;background:transparent;color:#e2e8f0;text-align:left;padding:7px 8px;font-size:.88rem;cursor:pointer;display:flex;gap:6px;align-items:center;min-height:40px}
+.sub.on{background:rgba(255,255,255,.18);color:#fff;font-weight:bold}
+.sub i{font-style:normal;width:20px;text-align:center}
+.side-foot{margin-top:auto;display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.side-foot button{border:none;border-radius:10px;background:rgba(255,255,255,.12);color:#fff;min-height:44px;font-size:.82rem;cursor:pointer;padding:4px}
+.side-foot button:disabled{opacity:.35}
+#saveState{grid-column:1/-1;font-size:.78rem;color:#9ae6b4;text-align:center}
+#saveState.err{color:#feb2b2;font-weight:bold}
+@media (max-width:1000px){
+  #app{grid-template-columns:66px 1fr}
+  aside{padding:8px 6px;padding-left:max(6px,env(safe-area-inset-left));align-items:center}
+  aside .txt,#stageInfo,#subnav,.who,.brand span:not(.ico){display:none!important}
+  .sbtn{justify-content:center;padding:6px 0}
+  .sbtn.locked::after,.sbtn.done::after{top:1px;right:1px;font-size:.62rem}
+  .side-foot{grid-template-columns:1fr}
+  .side-foot button{font-size:1.15rem}
+  #saveState{font-size:.65rem}
+  .stagehead{display:flex!important}
+}
+/* ---------- 主內容 ---------- */
+main{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 40px;padding-right:max(16px,env(safe-area-inset-right));scroll-padding-top:8px}
+.wrap{max-width:1100px;margin:0 auto}
+.stagehead{display:none;align-items:center;gap:8px;font-size:.92rem;color:#4a5568;margin-bottom:8px}
+.stagehead b{color:#fff;border-radius:8px;padding:0 8px}
+#asBanner{display:none;background:#fefcbf;color:#744210;border-radius:10px;padding:6px 10px;font-weight:bold;font-size:.9rem;margin-bottom:8px}
 section.stage{display:none}
-section.stage.active{display:block;animation:fade .35s}
-@keyframes fade{from{opacity:0;transform:translateY(6px)}to{opacity:1}}
-.banner{border-radius:16px;color:#fff;padding:12px 20px;margin-bottom:14px}
-.banner h2{margin:0}.banner p{margin:4px 0 0}
-#P .banner{background:var(--P)}#D .banner{background:var(--D)}#A .banner{background:var(--A)}#R .banner{background:var(--R)}#T .banner{background:var(--T)}
-.card{background:#fff;border-radius:16px;padding:16px 20px;margin-bottom:14px;box-shadow:0 4px 14px rgba(30,64,175,.07)}
-.card h3{margin:0 0 8px}
-.tag{display:inline-block;border-radius:8px;padding:1px 8px;font-size:.8rem;color:#fff;margin-right:6px;vertical-align:middle}
-.tP{background:var(--P)}.tD{background:var(--D)}.tA{background:var(--A)}.tR{background:var(--R)}
-textarea,input[type=text],input[type=number],input[type=password],select{font-family:inherit;font-size:1rem;border:2px solid var(--line);border-radius:10px;padding:6px 8px}
-textarea{width:100%;min-height:64px}
-input[type=number]{width:84px}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
-.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
-.sim-wrap{display:grid;grid-template-columns:1fr 320px;gap:14px}
-@media(max-width:920px){.grid2,.grid3,.grid4,.sim-wrap{grid-template-columns:1fr}}
-.opt{display:block;border:2px solid var(--line);border-radius:12px;padding:8px 12px;margin:6px 0;cursor:pointer;background:#fff}
+section.stage.active{display:block}
+/* 折疊步驟 */
+.step{background:#fff;border-radius:14px;margin-bottom:8px;box-shadow:0 2px 10px rgba(30,64,175,.07);overflow:hidden}
+.sh{width:100%;display:flex;align-items:center;gap:10px;min-height:54px;padding:8px 14px;font-size:1.04rem;background:#fff;border:none;text-align:left;cursor:pointer;color:#1a202c}
+.sh .num{flex:none;color:#fff;border-radius:8px;padding:1px 8px;font-weight:bold;font-size:.9rem}
+#P .num{background:var(--P)}#D .num{background:var(--D)}#A .num{background:var(--A)}#R .num{background:var(--R)}
+.sh .ttl{font-weight:bold}
+.sh .sum{margin-left:auto;font-size:.82rem;color:#718096;max-width:45%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh .stt{flex:none;width:26px;text-align:center;font-weight:bold;color:#38a169}
+.sh .arr{flex:none;color:#a0aec0;transition:transform .2s}
+.step.open .sh{border-bottom:1px solid #edf2f7;background:#f7fafc}
+.step.open .arr{transform:rotate(90deg)}
+.step:not(.open) .sb{display:none}
+.sb{padding:12px 16px 14px;animation:fade .25s}
+@keyframes fade{from{opacity:0}to{opacity:1}}
+.navbtns{display:flex;justify-content:space-between;gap:8px;margin-top:14px;border-top:1px dashed #e2e8f0;padding-top:12px}
+.navbtns .btn{min-height:48px;padding:8px 20px;font-size:1rem}
+/* 元件 */
+h3{margin:.2em 0 .4em;font-size:1.05rem}
+textarea,input[type=text],input[type=number],input[type=password],select{font-family:inherit;font-size:16px;border:2px solid var(--line);border-radius:10px;padding:8px 10px;background:#fff;color:#1a202c}
+textarea{width:100%;min-height:72px;resize:vertical}
+select{min-height:44px}
+input[type=number]{width:90px;min-height:44px}
+input[type=radio],input[type=checkbox]{width:22px;height:22px;vertical-align:middle;margin-right:6px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+@media(max-width:760px){.grid2,.grid3,.grid4{grid-template-columns:1fr}}
+.opt{display:flex;align-items:center;border:2px solid var(--line);border-radius:12px;padding:10px 12px;margin:6px 0;cursor:pointer;background:#fff;min-height:50px}
 .opt:has(input:checked){border-color:var(--P);background:#ebf4ff}
-.btn{border:none;border-radius:10px;padding:7px 13px;font-size:.93rem;cursor:pointer;font-weight:bold;margin:3px 2px;font-family:inherit}
+.btn{border:none;border-radius:10px;padding:8px 14px;font-size:.95rem;cursor:pointer;font-weight:bold;margin:2px;min-height:44px;color:#fff}
 .btn:disabled{opacity:.45;cursor:not-allowed}
-.btn.sm{padding:3px 8px;font-size:.82rem}
-.bP{background:var(--P);color:#fff}.bD{background:var(--D);color:#fff}.bA{background:var(--A);color:#fff}.bR{background:var(--R);color:#fff}.bT{background:var(--T);color:#fff}
+.btn.sm{min-height:36px;padding:4px 10px;font-size:.85rem}
+.bP{background:var(--P)}.bD{background:var(--D)}.bA{background:var(--A)}.bR{background:var(--R)}.bT{background:var(--T)}
 .bG{background:#edf2f7;color:#2d3748}.bW{background:#fed7d7;color:#9b2c2c}
-.next{text-align:right}
-.check li{list-style:none;margin:3px 0}
+.check{padding-left:0;margin:4px 0}.check li{list-style:none;margin:2px 0}
 .ok{color:#2f855a;font-weight:bold}.no{color:#c53030;font-weight:bold}
 .hint{background:#fffbea;border-left:5px solid #f6ad55;padding:8px 12px;border-radius:8px;margin:8px 0}
 .tip{background:#e6fffa;border-left:5px solid #319795;padding:8px 12px;border-radius:8px;margin:8px 0}
-.frame{background:#f7fafc;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:2.4}
+.frame{background:#f7fafc;border:2px dashed var(--line);border-radius:12px;padding:10px 12px;line-height:2.6}
 .var-box{border-radius:12px;padding:10px 12px}
 .v1{background:#fefcbf}.v2{background:#c6f6d5}.v3{background:#e2e8f0}
-canvas#sky{width:100%;border-radius:14px;display:block;background:#87ceeb}
-.ctrl{margin-bottom:10px}
-.ctrl label{display:flex;justify-content:space-between;font-weight:bold}
-.ctrl input[type=range]{width:100%}
-.ctrl.locked label::after{content:" 🔒"}
+.scene{display:flex;gap:10px;flex-wrap:wrap}
+.scene>div{flex:1 1 200px;border-radius:14px;padding:10px 12px;text-align:center;font-size:.95rem}
+.scene .big{font-size:2.4rem}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+th,td{border:1px solid var(--line);padding:6px 7px;text-align:center}
+th{background:#edf2f7}
+td input[type=text]{width:100%;border-width:1px;padding:6px;min-height:40px}
+.tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
+/* 模擬 */
+.sim{display:grid;grid-template-columns:1fr 280px;gap:12px}
+.console{display:flex;flex-direction:column;gap:10px}
+.panel{background:#f7fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
+@media(max-width:1000px){.sim{grid-template-columns:1fr}.console{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
+canvas#sky{width:100%;border-radius:12px;display:block;background:#87ceeb}
+.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;margin-top:4px;color:#4a5568}
+.ctrl{margin-bottom:6px}
+.ctrl label{display:flex;justify-content:space-between;font-weight:bold;font-size:.92rem}
+.ctrl.locked label::after{content:"🔒"}
+input[type=range]{width:100%;height:34px;accent-color:var(--D)}
+input[type=range]::-webkit-slider-thumb{width:28px;height:28px}
 .val{color:var(--P)}
 .counts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
-.counts div{background:#e6f7ff;border-radius:8px;padding:4px 6px;text-align:center;font-weight:bold;font-size:.9rem}
-.counts span{display:block;font-size:1.3rem;color:var(--P)}
+.counts div{background:#e6f7ff;border-radius:8px;padding:2px 6px;text-align:center;font-weight:bold;font-size:.85rem}
+.counts span{display:block;font-size:1.25rem;color:var(--P)}
 .bar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden}
 .bar div{height:100%;width:0;background:var(--D);transition:width .2s}
-table{width:100%;border-collapse:collapse;font-size:.92rem}
-th,td{border:1px solid var(--line);padding:5px 7px;text-align:center}
-th{background:#edf2f7}
-td input[type=text]{width:100%;border-width:1px;padding:3px 5px;font-size:.9rem}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:3px 0;font-size:.92rem}
 tr.cur{background:#f0fff4}
-.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:.88rem;margin-top:6px}
-.steps{display:flex;flex-wrap:wrap;gap:10px;counter-reset:s}
-.step{flex:1 1 170px;background:#e6f7ff;border-radius:12px;padding:10px 12px;position:relative}
-.step::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:-6px;background:var(--A);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.85rem}
-details{background:#fff;border-radius:14px;padding:10px 16px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.05)}
-summary{cursor:pointer;font-weight:bold;font-size:1.05rem}
+.steps{display:flex;flex-wrap:wrap;gap:10px;counter-reset:s;margin-top:10px}
+.cstep{flex:1 1 160px;background:#e6f7ff;border-radius:12px;padding:10px 12px;position:relative;font-size:.95rem}
+.cstep::before{counter-increment:s;content:counter(s);position:absolute;top:-10px;left:-6px;background:var(--A);color:#fff;width:24px;height:24px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:bold;font-size:.85rem}
+details.concept{background:#fffaf0;border:1px solid #fbd38d;border-radius:12px;padding:8px 12px;margin:8px 0}
+details summary{cursor:pointer;font-weight:bold;min-height:36px;display:list-item}
 .q{margin-bottom:14px}
-.q .qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:7px 12px;margin:4px 0;cursor:pointer;font-size:1rem;font-family:inherit}
+.q .qo{display:block;width:100%;text-align:left;border:2px solid var(--line);background:#fff;border-radius:10px;padding:10px 12px;margin:5px 0;cursor:pointer;font-size:1rem;min-height:48px;color:#1a202c}
 .q .qo.right{border-color:#38a169;background:#f0fff4}
 .q .qo.wrong{border-color:#e53e3e;background:#fff5f5}
-.stars label{margin-right:8px;cursor:pointer}
-.report{border:2px solid var(--R);border-radius:14px;padding:14px 18px;background:#fff}
+.stars label{display:inline-flex;align-items:center;margin-right:10px;cursor:pointer;min-height:40px}
+.report{border:2px solid var(--R);border-radius:14px;padding:12px 16px;background:#fff}
 .report h4{margin:10px 0 4px;color:var(--R)}
-.scene{display:flex;gap:12px;flex-wrap:wrap}
-.scene>div{flex:1 1 240px;border-radius:14px;padding:14px;text-align:center}
-.scene .big{font-size:3rem}
-/* 登入 */
-#login{position:fixed;inset:0;background:rgba(30,27,75,.85);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
-#login .box{background:#fff;border-radius:20px;padding:24px 28px;max-width:440px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
-#login h2{margin:0 0 4px;color:#4c1d95}
-#login label{display:block;margin:10px 0 2px;font-weight:bold}
-#login input{width:100%}
-/* 教師課堂模式 */
-.stat{background:#fffff0;border:2px solid #faf089;border-radius:12px;padding:8px;text-align:center}
-.stat b{display:block;font-size:1.6rem;color:#744210}
+/* 登入及彈窗 */
+.overlay{position:fixed;inset:0;background:rgba(30,27,75,.88);z-index:50;display:none;align-items:center;justify-content:center;padding:16px;overflow-y:auto}
+.overlay .box{background:#fff;border-radius:20px;padding:22px 26px;max-width:460px;width:100%;box-shadow:0 10px 40px rgba(0,0,0,.3)}
+.overlay h2{margin:0 0 4px;color:#4c1d95}
+.overlay label.f{display:block;margin:10px 0 2px;font-weight:bold}
+.overlay input[type=text],.overlay input[type=number]{width:100%}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(150%);background:#2d3748;color:#fff;border-radius:14px;padding:10px 14px;z-index:60;display:flex;gap:10px;align-items:center;transition:transform .25s;max-width:92vw;box-shadow:0 6px 20px rgba(0,0,0,.3)}
+#toast.show{transform:translateX(-50%) translateY(0)}
+#toast button{background:#faf089;color:#744210;border:none;border-radius:8px;padding:6px 12px;font-weight:bold;min-height:38px}
+/* 教師 */
+.card{background:#fff;border-radius:14px;padding:12px 16px;margin-bottom:10px;box-shadow:0 2px 10px rgba(30,64,175,.07)}
+.stat{background:#fffff0;border:2px solid #faf089;border-radius:12px;padding:6px;text-align:center;font-size:.85rem}
+.stat b{display:block;font-size:1.4rem;color:#744210}
 .badge{display:inline-block;width:24px;height:24px;line-height:24px;border-radius:6px;font-weight:bold;font-size:.8rem;margin:0 1px;background:#e2e8f0;color:#a0aec0}
 .badge.d{color:#fff}.badge.P.d{background:var(--P)}.badge.D.d{background:var(--D)}.badge.A.d{background:var(--A)}.badge.R.d{background:var(--R)}
 .badge.now{outline:2px solid #d69e2e;outline-offset:1px}
-#dash td{font-size:.86rem}
-#dash td.l{text-align:left;max-width:200px}
+#dash td{font-size:.84rem}
+#dash td.l{text-align:left;max-width:180px}
 .notstart{color:#a0aec0}
 #tDetail{display:none}
 .rubric select{width:100%}
+#teacherNotes{display:none;background:#fffff0;border:2px solid #faf089;border-radius:14px;padding:8px 14px;margin-top:12px}
 @media print{
-  header,.stepper,#asBanner,section.stage:not(.printme),.noprint,footer,#login{display:none!important}
-  section.printme{display:block!important}
-  body{background:#fff}.card{box-shadow:none}
+  aside,#toast,.overlay,.navbtns,.noprint,#asBanner,.stagehead{display:none!important}
+  #app{display:block;height:auto}main{overflow:visible;padding:0}
+  body.printing section.stage,body.printing .step{display:none!important}
+  body.printing #R,body.printing #R .step.rep{display:block!important;box-shadow:none}
+  body.printing #R .step.rep .sh{display:none}
+  body{background:#fff}
 }
-footer{text-align:center;font-size:.85rem;color:#718096;padding:10px}
 </style>
 </head>
 <body>
 
 <!-- ============ 登入 ============ -->
-<div id="login">
+<div class="overlay" id="login">
   <div class="box">
     <h2>🧊 冰雹是怎樣形成的？</h2>
-    <p style="margin:0;color:#4a5568">請輸入你的資料開始探究。用同一個班別和學號登入，就可以繼續之前的進度。</p>
-    <label>班別</label><input type="text" id="lgCls" placeholder="例如：5A" maxlength="6">
-    <label>學號</label><input type="number" id="lgNo" min="1" max="60" placeholder="例如：12">
-    <label>姓名</label><input type="text" id="lgName" placeholder="例如：陳小明" maxlength="20">
+    <p style="margin:0;color:#4a5568;font-size:.95rem">輸入你的班別和學號就可以開始。之後用同一部 iPad、同樣的班別和學號登入，就會接續上次的進度。</p>
+    <p id="storeWarn" class="no" style="display:none;font-size:.9rem">⚠️ 這個瀏覽器不能儲存資料（可能開啟了「私密瀏覽」）。請改用一般瀏覽模式，否則進度會遺失。</p>
+    <label class="f">班別</label><input type="text" id="lgCls" placeholder="例如：5A" maxlength="6" autocapitalize="characters" autocomplete="off">
+    <label class="f">學號</label><input type="number" id="lgNo" min="1" max="60" placeholder="例如：12" inputmode="numeric">
+    <label class="f">姓名</label><input type="text" id="lgName" placeholder="例如：陳小明" maxlength="20" autocomplete="off">
     <p id="lgMsg" class="no" style="min-height:1.4em;margin:6px 0"></p>
-    <button class="btn bP" id="lgGo" style="width:100%;font-size:1.1rem">開始／繼續探究 ➜</button>
-    <hr style="margin:16px 0;border:none;border-top:1px solid #e2e8f0">
+    <button class="btn bP" id="lgGo" style="width:100%;font-size:1.1rem;min-height:52px">開始／繼續探究 ➜</button>
+    <div class="tip" style="font-size:.88rem;margin-top:12px">🏠🏫 <b>在家和在學校用不同的 iPad？</b><br>在原來的 iPad 按「📤 匯出」儲存進度檔案，在另一部 iPad 按下面的按鈕還原，就可以繼續。</div>
+    <button class="btn bG" id="lgRestore" style="width:100%">📂 從檔案還原我的進度</button>
+    <input type="file" id="lgFile" accept=".json,application/json,text/plain" style="display:none">
+    <hr style="margin:14px 0;border:none;border-top:1px solid #e2e8f0">
     <button class="btn bT" id="lgTeacher" style="width:100%">🧑‍🏫 教師登入</button>
   </div>
 </div>
 
-<header>
-  <h1>🧊 冰雹是怎樣形成的？ ⛈️</h1>
-  <p>小學科學五年級 · 科學探究 PDAR：提問和規劃 → 實施和記錄 → 整理和分析 → 表達和反思</p>
-</header>
-
-<div class="stepper" id="stepper">
-  <button class="st" data-s="P"><b>P</b>提問和規劃<small>Plan</small></button>
-  <button class="st" data-s="D"><b>D</b>實施和記錄<small>Do</small></button>
-  <button class="st" data-s="A"><b>A</b>整理和分析<small>Analyse</small></button>
-  <button class="st" data-s="R"><b>R</b>表達和反思<small>Review</small></button>
-  <button class="st" data-s="T" id="btnT" style="display:none"><b>🧑‍🏫</b>教師課堂模式<small>Class Dashboard</small></button>
-  <div class="userbar noprint">
-    <span class="who" id="who"></span>
-    <span class="tmode" id="tmodeTag" style="display:none">🔓 教師模式（已解鎖全部）</span>
-    <button class="btn bG sm" id="bExportMe">📤 匯出我的數據</button>
-    <button class="btn bT sm" id="bTeacher">🧑‍🏫 教師模式</button>
-    <button class="btn bW sm" id="bLogout">登出</button>
+<!-- ============ 匯出彈窗 ============ -->
+<div class="overlay" id="exportBox">
+  <div class="box">
+    <h2>📤 匯出我的進度</h2>
+    <p>進度檔案可以用來：</p>
+    <ol style="margin-top:0"><li><b>交給老師</b>：用 AirDrop、Google Classroom 等方式遞交。</li><li><b>在另一部 iPad 繼續</b>：在新 iPad 的登入頁按「📂 從檔案還原我的進度」。</li></ol>
+    <p class="tip" style="font-size:.9rem">💡 你的輸入會<b>自動儲存</b>在這部 iPad 上，平時不用匯出。轉用其他 iPad 或需要交功課時才需要匯出。</p>
+    <button class="btn bP" id="doExport" style="width:100%;min-height:50px">📤 分享／儲存進度檔案</button>
+    <button class="btn bG" id="closeExport" style="width:100%">關閉</button>
   </div>
 </div>
+
+<div id="toast"><span id="toastMsg"></span><button id="toastUndo" style="display:none">↩️ 復原</button></div>
+
+<div id="app">
+<aside>
+  <div class="brand"><span class="ico">🧊</span><span>冰雹探究</span></div>
+  <div class="who" id="who"></div>
+  <div class="tm" id="tmTag">🔓<span class="txt"> 教師模式</span></div>
+  <button class="sbtn" data-s="P"><b>P</b><span class="txt">提問和規劃</span></button>
+  <button class="sbtn" data-s="D"><b>D</b><span class="txt">實施和記錄</span></button>
+  <button class="sbtn" data-s="A"><b>A</b><span class="txt">整理和分析</span></button>
+  <button class="sbtn" data-s="R"><b>R</b><span class="txt">表達和反思</span></button>
+  <button class="sbtn" data-s="T" id="btnT" style="display:none"><b>T</b><span class="txt">教師課堂模式</span></button>
+  <div id="stageInfo"></div>
+  <div id="subnav"></div>
+  <div class="side-foot">
+    <div id="saveState">—</div>
+    <button id="bUndo" title="復原">↩️<span class="txt"> 復原</span></button>
+    <button id="bExportMe" title="匯出">📤<span class="txt"> 匯出</span></button>
+    <button id="bTeacher" title="教師模式">🧑‍🏫<span class="txt"> 教師</span></button>
+    <button id="bLogout" title="登出">🚪<span class="txt"> 登出</span></button>
+  </div>
+</aside>
+
+<main id="main"><div class="wrap">
 <div id="asBanner"></div>
 
-<main>
 <!-- =================== P =================== -->
 <section class="stage" id="P">
-  <div class="banner"><h2>P｜提問和規劃 Plan</h2><p>從生活現象提出科學問題，辨識變數，作出預測，並設計公平測試。</p></div>
+  <div class="stagehead"><b style="background:var(--P)">P</b>提問和規劃：提出問題、辨識變數、作出預測、設計公平測試</div>
 
-  <div class="card">
-    <h3><span class="tag tP">P1</span>觀察生活現象</h3>
+  <div class="step"><button class="sh"><span class="num">P1</span><span class="ttl">觀察生活現象</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <div class="scene">
-      <div style="background:#e9d8fd"><div class="big">⛈️🧊</div><b>春夏的雷暴</b><br>香港天氣炎熱的春夏季，雷暴時有機會下冰雹，打在窗上「咚咚」作響。</div>
-      <div style="background:#ebf8ff"><div class="big">🔪🧅</div><b>冰雹的切面</b><br>把大冰雹切開，會看到像洋蔥一樣，一層透明、一層白色。</div>
-      <div style="background:#fefcbf"><div class="big">🌡️❓</div><b>奇怪的現象</b><br>地面氣溫有 30°C，冰雹落到地面時卻還沒有融化！</div>
+      <div style="background:#e9d8fd"><div class="big">⛈️🧊</div><b>春夏的雷暴</b><br>香港天氣炎熱的春夏季，雷暴時有機會下冰雹。</div>
+      <div style="background:#ebf8ff"><div class="big">🔪🧅</div><b>冰雹的切面</b><br>大冰雹切開後，像洋蔥一樣一層透明、一層白色。</div>
+      <div style="background:#fefcbf"><div class="big">🌡️❓</div><b>奇怪的現象</b><br>地面有 30°C，冰雹落地時卻還沒有融化！</div>
     </div>
-    <p style="margin-top:10px">👀 你從以上現象中發現了什麼奇怪的地方？</p>
-    <textarea data-k="observe" placeholder="例如：冰雹是冰，為什麼反而在炎熱的天氣出現？"></textarea>
+    <p style="margin:10px 0 4px">👀 你發現了什麼奇怪的地方？</p>
+    <textarea data-k="observe" data-label="我的發現" placeholder="例如：冰雹是冰，為什麼反而在炎熱的天氣出現？"></textarea>
     <div class="grid2" style="margin-top:8px">
-      <div><b>📘 我已經知道……</b><textarea data-k="know" placeholder="例如：水在 0°C 會結冰；高山比平地冷……"></textarea></div>
-      <div><b>❓ 我想知道……</b><textarea data-k="wonder" placeholder="例如：冰雹為什麼會一層一層？為什麼可以有乒乓球那麼大？"></textarea></div>
+      <div><b>📘 我已經知道……</b><textarea data-k="know" data-label="我已經知道" placeholder="例如：水在 0°C 會結冰；高山比平地冷……"></textarea></div>
+      <div><b>❓ 我想知道……</b><textarea data-k="wonder" data-label="我想知道" placeholder="例如：冰雹為什麼會一層一層？"></textarea></div>
     </div>
-  </div>
+  </div></div>
 
-  <div class="card">
-    <h3><span class="tag tP">P2</span>提出探究問題</h3>
-    <p>選擇一個你想用公平測試來回答的問題：</p>
-    <label class="opt"><input type="radio" name="q" value="U"> 🌬️ 雲中<b>上升氣流</b>的強弱會怎樣影響<b>冰雹的形成（數量）</b>？</label>
-    <label class="opt"><input type="radio" name="q" value="W"> 💧 空氣中<b>水氣</b>的多少會怎樣影響<b>冰雹的大小</b>？</label>
-    <label class="opt"><input type="radio" name="q" value="T"> 🌡️ <b>地面氣溫</b>的高低會怎樣影響<b>冰雹能否落到地面</b>？</label>
-    <p>✏️ 用自己的文字寫出探究問題：</p>
-    <input type="text" data-k="question" style="width:100%" placeholder="……會怎樣影響冰雹……？">
-  </div>
+  <div class="step"><button class="sh"><span class="num">P2</span><span class="ttl">提出探究問題</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <p style="margin-top:0">選擇一個你想用公平測試來回答的問題：</p>
+    <label class="opt"><input type="radio" name="q" value="U"><span>🌬️ 雲中<b>上升氣流</b>的強弱會怎樣影響<b>冰雹的形成（數量）</b>？</span></label>
+    <label class="opt"><input type="radio" name="q" value="W"><span>💧 空氣中<b>水氣</b>的多少會怎樣影響<b>冰雹的大小</b>？</span></label>
+    <label class="opt"><input type="radio" name="q" value="T"><span>🌡️ <b>地面氣溫</b>的高低會怎樣影響<b>冰雹能否落到地面</b>？</span></label>
+    <p style="margin-bottom:4px">✏️ 用自己的文字寫出探究問題：</p>
+    <input type="text" data-k="question" data-label="探究問題" style="width:100%" placeholder="……會怎樣影響冰雹……？">
+  </div></div>
 
-  <div class="card">
-    <h3><span class="tag tP">P3</span>辨識變數（公平測試）</h3>
+  <div class="step"><button class="sh"><span class="num">P3</span><span class="ttl">辨識變數（公平測試）</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <div class="grid3">
-      <div class="var-box v1"><b>🔄 改變的因素（自變項）</b><br>
-        <select id="iv" style="width:100%;margin-top:6px">
-          <option value="">請選擇</option><option value="U">上升氣流強度</option><option value="W">水氣多少</option><option value="T">地面氣溫</option>
-        </select><small>每次試驗<b>只改變這一個</b>因素。</small></div>
-      <div class="var-box v2"><b>👀 觀察／量度的結果（因變項）</b><br>
-        <select id="dv" style="width:100%;margin-top:6px">
-          <option value="">請選擇</option><option value="hail">落地的冰雹數量</option><option value="hailSize">最大冰雹的直徑（毫米）</option>
-          <option value="rain">落地的雨滴數量</option><option value="graupel">落地的霰（小冰粒）數量</option>
-        </select><small>我們要觀察和記錄的結果。</small></div>
-      <div class="var-box v3"><b>🔒 保持不變的因素（控制變項）</b><div id="ctrlSet" style="margin-top:6px"></div></div>
+      <div class="var-box v1"><b>🔄 改變的因素</b><br>
+        <select id="iv" style="width:100%;margin:6px 0"><option value="">請選擇</option><option value="U">上升氣流強度</option><option value="W">水氣多少</option><option value="T">地面氣溫</option></select>
+        <small>每次試驗<b>只改變這一個</b>因素。</small></div>
+      <div class="var-box v2"><b>👀 觀察／量度的結果</b><br>
+        <select id="dv" style="width:100%;margin:6px 0"><option value="">請選擇</option><option value="hail">落地的冰雹數量</option><option value="hailSize">最大冰雹的直徑（毫米）</option><option value="rain">落地的雨滴數量</option><option value="graupel">落地的霰（小冰粒）數量</option></select>
+        <small>要觀察和記錄的結果。</small></div>
+      <div class="var-box v3"><b>🔒 保持不變的因素</b><div id="ctrlSet" style="margin-top:6px"></div></div>
     </div>
-  </div>
+  </div></div>
 
-  <div class="card">
-    <h3><span class="tag tP">P4</span>作出預測</h3>
-    <div class="frame">
-      我預測當 <b id="pIV">（改變的因素）</b> 越高／強／多，<b id="pDV">（觀察的結果）</b> 會
-      <select data-k="predDir"><option value="">——</option><option value="up">增加</option><option value="down">減少</option><option value="flat">沒有明顯改變</option></select>。
-    </div>
-    <p>🧠 我這樣預測的原因是：</p>
-    <textarea data-k="predWhy" placeholder="因為……"></textarea>
-  </div>
+  <div class="step"><button class="sh"><span class="num">P4</span><span class="ttl">作出預測</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <div class="frame">我預測當 <b id="pIV">（改變的因素）</b> 越高／強／多，<b id="pDV">（觀察的結果）</b> 會
+      <select data-k="predDir"><option value="">——</option><option value="up">增加</option><option value="down">減少</option><option value="flat">沒有明顯改變</option></select>。</div>
+    <p style="margin-bottom:4px">🧠 我這樣預測的原因是：</p>
+    <textarea data-k="predWhy" data-label="預測原因" placeholder="因為……"></textarea>
+  </div></div>
 
-  <div class="card">
-    <h3><span class="tag tP">P5</span>規劃試驗步驟</h3>
-    <p>設定每次試驗要測試的數值（建議由小至大，最少 3 次）：</p>
-    <table><thead><tr><th>試驗</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
-      <tbody><tr><td id="valLabel">改變的因素</td>
-        <td><input type="number" class="pv"></td><td><input type="number" class="pv"></td>
-        <td><input type="number" class="pv"></td><td><input type="number" class="pv"></td></tr></tbody></table>
-    <p><b>📋 步驟：</b>①設定保持不變的因素 → ②按計劃設定改變的因素 → ③模擬運行同樣時間 → ④記錄落地的雨、霰、冰雹數量、最大冰雹直徑和冰層數 → ⑤重複至完成所有試驗。</p>
+  <div class="step"><button class="sh"><span class="num">P5</span><span class="ttl">規劃試驗步驟</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <p style="margin-top:0">設定每次試驗要測試的數值（建議由小至大，最少 3 次）：</p>
+    <div class="tscroll"><table><thead><tr><th>試驗</th><th>1</th><th>2</th><th>3</th><th>4</th></tr></thead>
+      <tbody><tr><td id="valLabel">改變的因素</td><td><input type="number" class="pv" inputmode="decimal"></td><td><input type="number" class="pv" inputmode="decimal"></td><td><input type="number" class="pv" inputmode="decimal"></td><td><input type="number" class="pv" inputmode="decimal"></td></tr></tbody></table></div>
+    <p style="font-size:.92rem"><b>📋 步驟：</b>①設定保持不變的因素 → ②按計劃設定改變的因素 → ③模擬運行同樣時間 → ④記錄雨、霰、冰雹數量、最大冰雹直徑及冰層 → ⑤重複至完成所有試驗。</p>
     <div class="hint"><b>✅ 公平測試檢查表</b><ul class="check" id="planCheck"></ul></div>
-    <div class="next"><button class="btn bP" id="toD">完成規劃，進入「實施和記錄」➜</button></div>
-  </div>
+  </div></div>
 </section>
 
 <!-- =================== D =================== -->
 <section class="stage" id="D">
-  <div class="banner"><h2>D｜實施和記錄 Do</h2><p>按計劃進行試驗，仔細觀察，實事求是地記錄結果。</p></div>
-  <div class="card" style="padding:10px 16px"><b>🔎 我的探究問題：</b><span id="dQ"></span></div>
-  <div class="sim-wrap">
-    <div>
-      <canvas id="sky" width="820" height="540"></canvas>
-      <div class="legend"><span>🔵 水滴</span><span>⚪ 霰（直徑小於 5 毫米）</span><span>🧊 冰雹（直徑 5 毫米或以上，有冰層）</span><span>❄️ 雪花</span><span>⬆️ 上升氣流</span><span style="color:#e53e3e">- - 0°C 線</span></div>
-    </div>
-    <div>
-      <div class="card">
-        <h3>🧪 試驗控制台</h3>
-        <div id="trialList"></div>
-        <div style="margin:6px 0">⏱️ 進度 <span id="tStatus">—</span><div class="bar"><div id="tBar"></div></div></div>
-        速度：<select id="speed"><option value="1">1 倍</option><option value="2">2 倍</option><option value="3" selected>3 倍</option><option value="5">5 倍</option></select>
-        <button class="btn bG" id="bPause">⏸ 暫停</button>
-      </div>
-      <div class="card">
-        <h3>🎛️ 條件 <small style="font-weight:normal;color:#718096">（🔒 = 按計劃鎖定）</small></h3>
-        <div class="ctrl" id="cT"><label>🌡️ 地面氣溫 <span class="val" id="vT"></span></label><input type="range" id="sT" min="-10" max="40" value="28"></div>
-        <div class="ctrl" id="cU"><label>🌬️ 上升氣流 <span class="val" id="vU"></span></label><input type="range" id="sU" min="0" max="10" value="8"></div>
-        <div class="ctrl" id="cW"><label>💧 水氣 <span class="val" id="vW"></span></label><input type="range" id="sW" min="10" max="100" value="80"></div>
-        <label><input type="checkbox" id="free"> 🔓 自由探索模式（不記錄數據）</label>
-      </div>
-      <div class="card">
-        <h3>📊 落地數量</h3>
-        <div class="counts">
-          <div>🌧️ 雨滴<span id="cRain">0</span></div><div>⚪ 霰<span id="cGraupel">0</span></div>
-          <div>🧊 冰雹<span id="cHail">0</span></div><div>❄️ 雪花<span id="cSnow">0</span></div>
+  <div class="stagehead"><b style="background:var(--D)">D</b>實施和記錄：按計劃試驗，實事求是地記錄</div>
+
+  <div class="step"><button class="sh"><span class="num">D1</span><span class="ttl">進行試驗</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <div style="font-size:.92rem;margin-bottom:6px"><b>🔎 探究問題：</b><span id="dQ"></span></div>
+    <div class="sim">
+      <div>
+        <canvas id="sky" width="820" height="540"></canvas>
+        <div class="legend"><span>🔵 水滴</span><span>⚪ 霰（&lt;5 毫米）</span><span>🧊 冰雹（≥5 毫米）</span><span>❄️ 雪花</span><span>⬆️ 上升氣流</span><span style="color:#e53e3e">- - 0°C 線</span></div>
+        <div class="grid2" style="margin-top:8px">
+          <div class="panel"><b>🔍 觀察提示</b><div id="explain" style="font-size:.9rem"></div></div>
+          <div class="panel"><b>🔪 冰雹切面</b><div style="display:flex;gap:10px;align-items:center"><canvas id="cut" width="160" height="160" style="width:96px;height:96px;background:#2d3748;border-radius:10px;flex:none"></canvas><div id="cutText" style="font-size:.85rem"></div></div></div>
         </div>
-        🧊 最大冰雹：<b id="maxHail">—</b><br>🧅 最多冰層：<b id="maxLay">—</b>
+      </div>
+      <div class="console">
+        <div class="panel"><b>🧪 試驗控制台</b>
+          <div id="trialList"></div>
+          <div style="margin:6px 0;font-size:.88rem">⏱️ <span id="tStatus">—</span><div class="bar"><div id="tBar"></div></div></div>
+          <div style="display:flex;gap:6px;align-items:center;font-size:.9rem">速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option><option value="5">5×</option></select>
+          <button class="btn bG sm" id="bPause">⏸ 暫停</button></div>
+        </div>
+        <div class="panel"><b>🎛️ 條件</b> <small style="color:#718096">🔒＝按計劃鎖定</small>
+          <div class="ctrl" id="cT"><label>🌡️ 地面氣溫 <span class="val" id="vT"></span></label><input type="range" id="sT" min="-10" max="40" value="28"></div>
+          <div class="ctrl" id="cU"><label>🌬️ 上升氣流 <span class="val" id="vU"></span></label><input type="range" id="sU" min="0" max="10" value="8"></div>
+          <div class="ctrl" id="cW"><label>💧 水氣 <span class="val" id="vW"></span></label><input type="range" id="sW" min="10" max="100" value="80"></div>
+          <label style="font-size:.9rem;display:flex;align-items:center"><input type="checkbox" id="free">🔓 自由探索（不記錄）</label>
+        </div>
+        <div class="panel"><b>📊 落地數量</b>
+          <div class="counts"><div>🌧️ 雨<span id="cRain">0</span></div><div>⚪ 霰<span id="cGraupel">0</span></div><div>🧊 冰雹<span id="cHail">0</span></div><div>❄️ 雪<span id="cSnow">0</span></div></div>
+          <div style="font-size:.88rem">🧊 最大：<b id="maxHail">—</b>　🧅 冰層：<b id="maxLay">—</b></div>
+        </div>
       </div>
     </div>
-  </div>
-  <div class="grid2" style="margin-top:14px">
-    <div class="card"><h3>🔍 即時觀察提示</h3><div id="explain" class="hint" style="margin:0"></div></div>
-    <div class="card"><h3>🔪 冰雹切面（最近落地的一顆）</h3>
-      <div style="display:flex;gap:12px;align-items:center"><canvas id="cut" width="160" height="160" style="background:#2d3748;border-radius:12px;flex:none"></canvas><p id="cutText" style="margin:0"></p></div></div>
-  </div>
-  <div class="card">
-    <h3><span class="tag tD">記錄</span>實驗數據記錄表</h3>
-    <p>每次試驗完成後，數據會自動填入。請在「我觀察到」一欄用文字記下你看見的現象。</p>
-    <table><thead><tr><th>試驗</th><th class="thIV">改變的因素</th><th>🌧️ 雨</th><th>⚪ 霰</th><th>🧊 冰雹</th><th>最大冰雹（毫米）</th><th>最多冰層</th><th style="width:30%">我觀察到……</th></tr></thead><tbody id="dataD"></tbody></table>
-    <div class="next"><button class="btn bD" id="toA">完成記錄，進入「整理和分析」➜</button></div>
-  </div>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">D2</span><span class="ttl">記錄觀察</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <p style="margin-top:0">數據已自動填入。請在「我觀察到」一欄用文字記下你看見的現象。</p>
+    <div class="tscroll"><table><thead><tr><th>試驗</th><th class="thIV">改變的因素</th><th>🌧️ 雨</th><th>⚪ 霰</th><th>🧊 冰雹</th><th>最大冰雹<br>(毫米)</th><th>最多<br>冰層</th><th style="min-width:220px">我觀察到……</th></tr></thead><tbody id="dataD"></tbody></table></div>
+  </div></div>
 </section>
 
 <!-- =================== A =================== -->
 <section class="stage" id="A">
-  <div class="banner"><h2>A｜整理和分析 Analyse</h2><p>用圖表整理數據，找出規律，比較預測與結果，作出有證據支持的結論。</p></div>
-  <div class="card">
-    <h3><span class="tag tA">A1</span>整理數據：棒形圖</h3>
+  <div class="stagehead"><b style="background:var(--A)">A</b>整理和分析：用圖表找規律，以證據作結論</div>
+
+  <div class="step"><button class="sh"><span class="num">A1</span><span class="ttl">整理數據：棒形圖</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <canvas id="chart" width="1000" height="340" style="width:100%"></canvas>
-    <table style="margin-top:8px"><thead><tr><th>試驗</th><th class="thIV">改變的因素</th><th>🌧️ 雨</th><th>⚪ 霰</th><th>🧊 冰雹</th><th>最大冰雹（毫米）</th><th>最多冰層</th></tr></thead><tbody id="dataA"></tbody></table>
-  </div>
-  <div class="card">
-    <h3><span class="tag tA">A2</span>找出規律</h3>
+    <div class="tscroll"><table style="margin-top:8px"><thead><tr><th>試驗</th><th class="thIV">改變的因素</th><th>🌧️ 雨</th><th>⚪ 霰</th><th>🧊 冰雹</th><th>最大冰雹（毫米）</th><th>最多冰層</th></tr></thead><tbody id="dataA"></tbody></table></div>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">A2</span><span class="ttl">找出規律</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <div class="frame">根據數據，當 <b class="ivName"></b> 越高／強／多，
       <select id="patDV"><option value="hail">冰雹數量</option><option value="hailSize">最大冰雹直徑</option><option value="rain">雨滴數量</option><option value="graupel">霰的數量</option></select> 會
       <select id="patDir"><option value="">——</option><option value="up">增加</option><option value="down">減少</option><option value="flat">沒有明顯改變</option></select>
       <button class="btn bA" id="patCheck">用數據檢查</button></div>
     <div id="patFb"></div>
+    <div id="patList" style="font-size:.92rem"></div>
     <p class="tip">💡 多試幾個組合，找出所有規律。例如：冰雹變多時，雨滴有什麼變化？</p>
-  </div>
-  <div class="card">
-    <h3><span class="tag tA">A3</span>比較預測與結果</h3>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">A3</span><span class="ttl">比較預測與結果</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <div id="predCompare"></div>
-    <p>如果結果和預測不同，你認為原因是什麼？如果相同，數據怎樣支持你的預測？</p>
-    <textarea data-k="predReflect"></textarea>
-  </div>
-  <div class="card">
-    <h3><span class="tag tA">A4</span>作出結論（主張 → 證據 → 解釋）</h3>
-    <b>📢 我的結論（回答探究問題）：</b><textarea data-k="claim" placeholder="當……越……，冰雹會……"></textarea>
+    <p style="margin-bottom:4px">如果結果和預測不同，你認為原因是什麼？如果相同，數據怎樣支持你的預測？</p>
+    <textarea data-k="predReflect" data-label="比較預測與結果"></textarea>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">A4</span><span class="ttl">作出結論（主張 → 證據 → 解釋）</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <b>📢 我的結論（回答探究問題）：</b><textarea data-k="claim" data-label="結論" placeholder="當……越……，冰雹會……"></textarea>
     <b>📈 證據（引用數據）：</b> <button class="btn bG sm" id="autoEv">插入數據提示</button>
-    <textarea data-k="evidence" placeholder="在第 1 次試驗中……，而在第 4 次試驗中……"></textarea>
-    <b>🔬 科學解釋（可參考下面的科學概念卡）：</b><textarea data-k="reason" placeholder="這是因為……"></textarea>
-  </div>
-  <details><summary>📚 科學概念卡①：冰雹是怎樣形成的？</summary>
-    <div class="steps" style="margin-top:14px">
-      <div class="step">☀️ 炎熱潮濕的天氣，地面的暖空氣帶着大量水氣<b>強烈上升</b>。</div>
-      <div class="step">⛈️ 水氣在高空遇冷凝結，形成高大的<b>積雨雲（雷暴雲）</b>，雲頂可高達十多公里。</div>
-      <div class="step">⬆️ 雲中強大的<b>上升氣流</b>把水滴帶到 0°C 以下的高空，結成小冰粒（霰）。</div>
-      <div class="step">🔄 冰粒落下時沾上水滴，又被上升氣流<b>帶回高空</b>結冰，<b>多了一層冰</b>。</div>
-      <div class="step">🧅 <b>上上落落很多次</b>，冰粒像洋蔥般一層層變大。</div>
-      <div class="step">💥 冰雹重得上升氣流<b>托不住</b>就落下，因為又大又快，<b>來不及融化</b>就到達地面。</div>
-    </div></details>
-  <details><summary>📚 科學概念卡②：為什麼炎熱的日子也會下冰雹？</summary>
-    <p>空氣越高越冷，大約每升高 1 公里，氣溫下降約 6.5°C。即使地面有 30°C，離地約 5 公里的高空已低於 0°C，雲的上半部分其實非常寒冷。</p>
-    <p>炎熱潮濕的天氣反而最容易產生<b>強烈的上升氣流</b>和<b>大量水氣</b>，這兩樣正是冰雹形成的關鍵。冰雹越大，落得越快，經過溫暖空氣的時間越短，所以來不及融化。</p></details>
-  <details><summary>📚 科學概念卡③：冰雹的結構與分類</summary>
-    <ul>
-      <li><b>白色（不透明）層：</b>在很冷的地方，水滴一碰到冰粒就<b>立即結冰</b>，困住了空氣，所以呈白色。</li>
-      <li><b>透明層：</b>在沒那麼冷的地方，水先包住冰粒，再<b>慢慢結冰</b>，空氣有時間跑走，所以透明。</li>
-      <li>直徑 <b>5 毫米或以上</b>的稱為<b>冰雹</b>；較小、鬆軟的小冰粒稱為<b>霰</b>。</li>
-    </ul>
-    <table><tr><th></th><th>⚪ 霰</th><th>🧊 冰雹</th><th>❄️ 雪</th></tr>
-      <tr><td>大小</td><td>小於 5 毫米</td><td>5 毫米或以上</td><td>幾毫米</td></tr>
-      <tr><td>結構</td><td>鬆軟小冰粒</td><td>一層一層的硬冰</td><td>六角形冰晶</td></tr>
-      <tr><td>關鍵條件</td><td>上升氣流較弱</td><td>強烈上升氣流＋充足水氣</td><td>由雲到地面一路都很冷</td></tr>
-      <tr><td>常見季節（香港）</td><td>春夏雷暴</td><td>春夏雷暴</td><td>幾乎不會出現</td></tr></table></details>
-  <div class="next"><button class="btn bA" id="toR">完成分析，進入「表達和反思」➜</button></div>
+    <textarea data-k="evidence" data-label="證據" placeholder="在第 1 次試驗中……，而在第 4 次試驗中……"></textarea>
+    <b>🔬 科學解釋：</b><textarea data-k="reason" data-label="科學解釋" placeholder="這是因為……"></textarea>
+    <details class="concept"><summary>📚 概念卡①：冰雹是怎樣形成的？</summary>
+      <div class="steps">
+        <div class="cstep">☀️ 炎熱潮濕的天氣，暖空氣帶着大量水氣<b>強烈上升</b>。</div>
+        <div class="cstep">⛈️ 水氣在高空凝結，形成高大的<b>積雨雲</b>。</div>
+        <div class="cstep">⬆️ <b>上升氣流</b>把水滴帶到 0°C 以下的高空，結成小冰粒（霰）。</div>
+        <div class="cstep">🔄 冰粒落下時沾上水滴，又被<b>帶回高空</b>結冰，<b>多一層冰</b>。</div>
+        <div class="cstep">🧅 <b>上上落落很多次</b>，冰粒一層層變大。</div>
+        <div class="cstep">💥 重得上升氣流<b>托不住</b>就落下，又大又快，<b>來不及融化</b>。</div>
+      </div></details>
+    <details class="concept"><summary>📚 概念卡②：為什麼炎熱的日子也會下冰雹？</summary>
+      <p>空氣越高越冷，大約每升高 1 公里，氣溫下降約 6.5°C。即使地面有 30°C，離地約 5 公里的高空已低於 0°C。</p>
+      <p>炎熱潮濕的天氣最容易產生<b>強烈的上升氣流</b>和<b>大量水氣</b>，這正是冰雹形成的關鍵。冰雹越大落得越快，經過溫暖空氣的時間越短，所以來不及融化。</p></details>
+    <details class="concept"><summary>📚 概念卡③：冰雹的結構與分類</summary>
+      <ul><li><b>白色層：</b>在很冷的地方，水滴<b>立即結冰</b>，困住空氣，所以呈白色。</li>
+        <li><b>透明層：</b>在沒那麼冷的地方，水先包住冰粒再<b>慢慢結冰</b>，空氣跑走了，所以透明。</li>
+        <li>直徑 <b>5 毫米或以上</b>的稱為<b>冰雹</b>；較小、鬆軟的稱為<b>霰</b>。</li></ul></details>
+  </div></div>
 </section>
 
 <!-- =================== R =================== -->
 <section class="stage" id="R">
-  <div class="banner"><h2>R｜表達和反思 Review</h2><p>匯報探究結果，檢視探究過程的限制和改善方法，並把所學應用於生活。</p></div>
-  <div class="card">
-    <h3><span class="tag tR">R1</span>我的探究報告（傳意）</h3>
-    <p class="noprint">報告根據你在 P、D、A 階段的內容自動整理，可列印或用於向同學匯報。</p>
-    <div class="noprint" style="margin-bottom:8px"><button class="btn bR" id="refresh">🔄 更新報告</button> <button class="btn bG" id="printMe">🖨️ 列印報告</button></div>
+  <div class="stagehead"><b style="background:var(--R)">R</b>表達和反思：匯報結果，反思改善，應用所學</div>
+
+  <div class="step rep"><button class="sh"><span class="num">R1</span><span class="ttl">我的探究報告</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <div class="noprint" style="margin-bottom:8px;font-size:.92rem">報告根據 P、D、A 階段的內容自動整理。 <button class="btn bG sm" id="printMe">🖨️ 列印</button></div>
     <div id="report" class="report"></div>
-  </div>
-  <div class="card">
-    <h3><span class="tag tR">R2</span>反思探究過程</h3>
-    <b>① 這個模擬和真實天氣有什麼不同？（探究的限制）</b>
-    <label class="opt"><input type="checkbox" data-k="lim1"> 真實天氣有更多因素，例如風向、雲的高度、氣壓。</label>
-    <label class="opt"><input type="checkbox" data-k="lim2"> 模擬每次結果帶有隨機性，只做一次可能不準確。</label>
-    <label class="opt"><input type="checkbox" data-k="lim3"> 模擬中的數字是簡化的，並不是真實的量度數據。</label>
-    <textarea data-k="limit" placeholder="其他限制……"></textarea>
-    <b>② 如果再做一次，你會怎樣改善這個探究？</b>
-    <textarea data-k="improve" placeholder="例如：每個數值重複試驗 3 次，再計算平均數；測試更多不同的數值……"></textarea>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">R2</span><span class="ttl">反思探究過程</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <b>① 這個模擬和真實天氣有什麼不同？（限制）</b>
+    <label class="opt"><input type="checkbox" data-k="lim1"><span>真實天氣有更多因素，例如風向、雲的高度、氣壓。</span></label>
+    <label class="opt"><input type="checkbox" data-k="lim2"><span>模擬每次結果帶有隨機性，只做一次可能不準確。</span></label>
+    <label class="opt"><input type="checkbox" data-k="lim3"><span>模擬中的數字是簡化的，並不是真實的量度數據。</span></label>
+    <textarea data-k="limit" data-label="其他限制" placeholder="其他限制……"></textarea>
+    <b>② 如果再做一次，你會怎樣改善？</b>
+    <textarea data-k="improve" data-label="改善方法" placeholder="例如：每個數值重複試驗 3 次，再計算平均數……"></textarea>
     <b>③ 生活應用：知道冰雹怎樣形成，對我們有什麼幫助？</b>
-    <textarea data-k="apply" placeholder="例如：天文台發出雷暴警告時，要留意可能有冰雹，應留在室內……"></textarea>
-    <div class="tip">⚠️ <b>安全提示：</b>天文台發出雷暴警告時，應留在室內，遠離窗戶。大冰雹可能打傷人、打破玻璃和損壞汽車。</div>
+    <textarea data-k="apply" data-label="生活應用" placeholder="例如：天文台發出雷暴警告時，要留意可能有冰雹……"></textarea>
+    <div class="tip" style="font-size:.92rem">⚠️ 天文台發出雷暴警告時，應留在室內，遠離窗戶。大冰雹可能打傷人和打破玻璃。</div>
     <b>④ 我還想探究的新問題：</b>
-    <textarea data-k="newQ" placeholder="例如：為什麼有些冰雹是透明的，有些是白色的？"></textarea>
-  </div>
-  <div class="card">
-    <h3><span class="tag tR">R3</span>自我評估：科學過程技能</h3>
-    <table id="selfTbl"><thead><tr><th>技能</th><th>我做得到嗎？</th></tr></thead><tbody></tbody></table>
-  </div>
-  <div class="card noprint">
-    <h3><span class="tag tR">R4</span>概念檢測</h3>
+    <textarea data-k="newQ" data-label="新問題" placeholder="例如：為什麼有些冰雹是透明的，有些是白色的？"></textarea>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">R3</span><span class="ttl">自我評估</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <div class="tscroll"><table id="selfTbl"><thead><tr><th>科學過程技能</th><th>我做得到嗎？</th></tr></thead><tbody></tbody></table></div>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">R4</span><span class="ttl">概念檢測</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <div id="quizBox"></div>
-    <b>得分：<span id="score">0</span> / <span id="total">0</span></b> <button class="btn bG" id="bQuiz">🔄 再做一次</button>
-  </div>
-  <div class="card noprint">
-    <h3><span class="tag tR">R5</span>延伸：動手做（在老師或家長陪同下進行）</h3>
-    <p><b>實驗一：冰雹「洋蔥」模型</b> 把一粒小珠子沾水後冷凍；結冰後再沾水、再冷凍，重複數次。每次都量度直徑並記錄，想想這和冰雹在雲中上上落落有什麼相似之處。</p>
-    <p><b>實驗二：透明冰與白色冰</b> 用兩個相同的杯盛水：一杯放入冰格最冷處快速冷凍，另一杯用毛巾包住慢慢冷凍。比較兩塊冰的透明度，並和冰雹的透明層、白色層互相對照。</p>
-  </div>
+    <b>得分：<span id="score">0</span> / <span id="total">0</span></b> <button class="btn bG sm" id="bQuiz">🔄 再做一次</button>
+  </div></div>
+
+  <div class="step"><button class="sh"><span class="num">R5</span><span class="ttl">延伸：動手做</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
+    <p style="margin-top:0">（在老師或家長陪同下進行）</p>
+    <p><b>實驗一：冰雹「洋蔥」模型</b> 把小珠子沾水後冷凍；結冰後再沾水、再冷凍，重複數次並量度直徑，想想這和冰雹在雲中上上落落有什麼相似之處。</p>
+    <p><b>實驗二：透明冰與白色冰</b> 兩杯相同的水：一杯放在冰格最冷處快速冷凍，另一杯用毛巾包住慢慢冷凍。比較兩塊冰的透明度，並和冰雹的透明層、白色層對照。</p>
+  </div></div>
 </section>
 
 <!-- =================== T 教師課堂模式 =================== -->
 <section class="stage" id="T">
-  <div class="banner"><h2>🧑‍🏫 教師課堂模式 Class Dashboard</h2><p>按班別及學號查看學生進度、數據和報告，並作評分及記錄。</p></div>
+  <div class="stagehead"><b style="background:var(--T)">T</b>教師課堂模式：查看全班進度、數據及評分</div>
+  <div class="card"><div class="grid4" id="tStats"></div></div>
   <div class="card">
-    <div class="grid4" id="tStats"></div>
-  </div>
-  <div class="card">
-    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-      班別：<select id="fCls"><option value="">全部</option></select>
-      搜尋：<input type="text" id="fSearch" placeholder="學號或姓名" style="width:140px">
-      狀態：<select id="fStatus"><option value="">全部</option><option value="ns">未開始</option><option value="P">在 P 階段</option><option value="D">在 D 階段</option><option value="A">在 A 階段</option><option value="R">在 R 階段</option><option value="done">已完成</option></select>
-      <span style="flex:1"></span>
-      <button class="btn bG sm" id="tRefresh">🔄 重新整理</button>
+    <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:.92rem">
+      班別 <select id="fCls"><option value="">全部</option></select>
+      搜尋 <input type="text" id="fSearch" placeholder="學號或姓名" style="width:130px">
+      狀態 <select id="fStatus"><option value="">全部</option><option value="ns">未開始</option><option value="P">在 P</option><option value="D">在 D</option><option value="A">在 A</option><option value="R">在 R</option><option value="done">已完成</option></select>
+      <button class="btn bG sm" id="tRefresh">🔄</button>
     </div>
     <div style="display:flex;flex-wrap:wrap;gap:4px;margin-top:8px">
       <button class="btn bT sm" id="tAddShow">➕ 新增學生名單</button>
-      <button class="btn bT sm" id="tImport">📥 匯入學生數據</button><input type="file" id="tFile" accept=".json,application/json" multiple style="display:none">
-      <button class="btn bG sm" id="tCSV">📊 匯出成績表（Excel CSV）</button>
-      <button class="btn bG sm" id="tJSON">💾 備份全班數據（JSON）</button>
-      <button class="btn bG sm" id="tPin">🔑 更改教師密碼</button>
-      <button class="btn bW sm" id="tWipe">🗑️ 清除全部學生</button>
+      <button class="btn bT sm" id="tImport">📥 匯入學生數據</button><input type="file" id="tFile" accept=".json,application/json,text/plain" multiple style="display:none">
+      <button class="btn bG sm" id="tCSV">📊 匯出成績表 CSV</button>
+      <button class="btn bG sm" id="tJSON">💾 備份全班</button>
+      <button class="btn bG sm" id="tPin">🔑 改密碼</button>
+      <button class="btn bW sm" id="tWipe">🗑️ 清除全部</button>
     </div>
-    <div id="tAddBox" style="display:none;margin-top:8px" class="hint">
-      每行一位學生，格式：<b>班別,學號,姓名</b>（可直接由 Excel 複製三欄貼上）<br>
-      <textarea id="tAddTxt" placeholder="5A,1,陳小明&#10;5A,2,李小華"></textarea>
-      <button class="btn bT sm" id="tAddGo">加入名單</button>
-    </div>
-    <p class="tip" style="font-size:.88rem">💡 <b>收集數據的方法：</b>①學生在<b>同一部電腦</b>登入，數據會自動出現在此；②學生用<b>自己的裝置</b>時，請他們按「📤 匯出我的數據」並交回檔案，再由教師按「📥 匯入學生數據」（可一次選取多個檔案）。</p>
-    <div style="overflow-x:auto">
-      <table id="dash"><thead><tr><th>班別</th><th>學號</th><th>姓名</th><th>進度</th><th>試驗</th><th>改變的因素</th><th>預測符合？</th><th>結論</th><th>測驗</th><th>自評</th><th>教師評分</th><th>最後更新</th><th>操作</th></tr></thead><tbody></tbody></table>
-    </div>
+    <div id="tAddBox" style="display:none;margin-top:8px" class="hint">每行一位學生，格式：<b>班別,學號,姓名</b>（可由 Excel 複製三欄貼上）
+      <textarea id="tAddTxt" placeholder="5A,1,陳小明&#10;5A,2,李小華"></textarea><button class="btn bT sm" id="tAddGo">加入名單</button></div>
+    <p class="tip" style="font-size:.85rem">💡 <b>收集數據：</b>①在學校共用 iPad：學生登入後，數據自動出現在此；②在家或用自己的 iPad：學生按「📤 匯出」，用 AirDrop 或 Google Classroom 交回檔案，再由教師按「📥 匯入學生數據」（可一次選多個檔案）。</p>
+    <div class="tscroll"><table id="dash"><thead><tr><th>班別</th><th>學號</th><th>姓名</th><th>進度</th><th>試驗</th><th>改變的因素</th><th>預測<br>符合</th><th>結論</th><th>測驗</th><th>自評</th><th>教師評分</th><th>最後更新</th><th>操作</th></tr></thead><tbody></tbody></table></div>
   </div>
   <div class="card" id="tDetail"></div>
 </section>
 
-<details id="teacherNotes" class="noprint" style="max-width:1150px;margin:0 auto 14px;display:none">
+<details id="teacherNotes" class="noprint">
   <summary>👩‍🏫 教師備註</summary>
-  <ul>
+  <ul style="font-size:.92rem">
     <li><b>學習目標：</b>認識冰雹的形成過程及層狀結構；明白氣溫隨高度下降及 0°C 線的作用；認識上升氣流、水氣和地面氣溫對冰雹形成的影響；透過公平測試培養科學探究能力。</li>
-    <li><b>PDAR 對應：</b>P＝觀察現象、提問、辨識變數、預測、規劃；D＝按計劃進行模擬試驗並記錄（控制變項自動鎖定）；A＝棒形圖、找規律、比較預測、主張—證據—解釋；R＝自動生成報告、反思限制和改善、生活應用、自評及概念檢測。</li>
-    <li><b>建議分組：</b>三組分別探究「上升氣流 → 冰雹數量」、「水氣 → 冰雹大小」、「地面氣溫 → 冰雹能否落地」，最後互相匯報，綜合得出冰雹形成的完整圖像。</li>
-    <li><b>預期結果：</b>上升氣流弱（約 3 或以下）時沒有冰雹，越強冰雹越多、越大；水氣越多，冰雹越多、越大；地面氣溫越高，冰雹融化得越多，雨滴越多。</li>
-    <li><b>教師課堂模式：</b>按「🧑‍🏫 教師課堂模式」查看全班進度。預設教師密碼為 <b>1234</b>，請於課前在課堂模式中更改。資料只儲存在此瀏覽器內，請定期「備份全班數據」。</li>
-    <li><b>注意：</b>模擬為教學簡化模型，含隨機性，可藉此討論「重複試驗」的重要性。</li>
+    <li><b>PDAR 對應：</b>P1–P5 觀察、提問、變數、預測、規劃；D1–D2 試驗（控制變項自動鎖定）及記錄；A1–A4 圖表、規律、比較預測、主張—證據—解釋；R1–R5 報告、反思、自評、概念檢測、延伸。</li>
+    <li><b>建議分組：</b>三組分別探究「上升氣流 → 冰雹數量」、「水氣 → 冰雹大小」、「地面氣溫 → 冰雹能否落地」，最後互相匯報。</li>
+    <li><b>預期結果：</b>上升氣流約 3 或以下時沒有冰雹，越強冰雹越多越大；水氣越多冰雹越多越大；地面氣溫越高，冰雹融化越多，雨滴越多。</li>
+    <li><b>在家與在校：</b>數據儲存在各 iPad 的瀏覽器內。學生在家完成後按「📤 匯出」交回；轉用另一部 iPad 時，在登入頁「從檔案還原」。建議把網頁「加入主畫面」使用，並避免使用私密瀏覽。</li>
+    <li><b>自動儲存與復原：</b>每次輸入即時儲存；改變變數、重做試驗、大段刪除文字等操作前會自動備份，可按「↩️ 復原」取回（每位學生最多保留 20 個備份）。</li>
+    <li><b>教師密碼：</b>預設為 <b>1234</b>，請於課堂模式中更改。</li>
   </ul>
 </details>
-<footer>冰雹形成探究 · 依照科學探究流程 PDAR 設計</footer>
-</main>
+</div></main>
+</div>
 
 <script>
 /* ================= 常數 ================= */
-const KEY='hailPDAR_db_v1';
+const KEY='hailPDAR_db_v1',UKEY='hailPDAR_undo_v1';
 const $=id=>document.getElementById(id);
 const IV={U:{name:'上升氣流強度',unit:'',min:0,max:10,def:[0,3,6,9],ctrl:{T:28,W:80}},
           W:{name:'水氣多少',unit:'%',min:10,max:100,def:[30,55,80,100],ctrl:{T:28,U:8}},
           T:{name:'地面氣溫',unit:'°C',min:-10,max:40,def:[5,15,25,35],ctrl:{U:6,W:60}}};
 const DV={hail:'落地的冰雹數量',hailSize:'最大冰雹的直徑',rain:'落地的雨滴數量',graupel:'落地的霰數量'};
+const DVS={hail:'冰雹數量',hailSize:'最大冰雹直徑',rain:'雨滴數量',graupel:'霰的數量'};
 const QDV={U:'hail',W:'hailSize',T:'hail'};
 const QTXT={U:'雲中上升氣流的強弱會怎樣影響冰雹的形成（數量）？',W:'空氣中水氣的多少會怎樣影響冰雹的大小？',T:'地面氣溫的高低會怎樣影響冰雹能否落到地面？'};
 const dirTxt={up:'增加',down:'減少',flat:'沒有明顯改變'};
+const STAGE_INFO={P:'從生活現象提出問題，辨識變數，作出預測，設計公平測試。',D:'按計劃進行試驗，仔細觀察，實事求是地記錄。',A:'用圖表整理數據，找出規律，以證據作結論。',R:'匯報結果，反思限制和改善，應用所學。',T:'查看全班進度、數據及評分。'};
+const NEXT_STAGE={P:'D',D:'A',A:'R'};
 const fmtV=(k,v)=>v+(IV[k].unit||'');
 const Q=[
   {q:'冰雹通常在哪種雲中形成？',o:['薄薄的卷雲','高大的積雨雲（雷暴雲）','貼近地面的霧'],a:1,e:'積雨雲高大，內有強烈的上升氣流。'},
@@ -439,19 +483,65 @@ const Q=[
   {q:'為什麼每個數值最好重複試驗多次？',o:['令實驗時間更長','減少偶然誤差，令結果更可靠','令數據看起來更多'],a:1,e:'重複試驗可以減少偶然因素的影響。'},
   {q:'天文台發出雷暴警告，並可能有冰雹時，你應該怎樣做？',o:['到空曠的地方拾冰雹','留在室內，遠離窗戶','在大樹下避雨'],a:1,e:'大冰雹可打傷人和打破玻璃。'}];
 const skills=['觀察：我能仔細觀察模擬中的變化','提問：我能提出可以探究的問題','預測：我能作出預測並說明原因','辨識變數：我能分辨改變、觀察和保持不變的因素','記錄：我能準確記錄數據和觀察','分析：我能從圖表中找出規律','推論：我能用證據支持結論','傳意：我能清楚匯報探究結果','反思：我能指出探究的限制和改善方法'];
+const esc=s=>String(s??'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).replace(/\n/g,'<br>');
+const escA=s=>String(s??'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 
-/* ================= 資料庫（多位學生） ================= */
-let DB=JSON.parse(localStorage.getItem(KEY)||'null')||{pin:'1234',students:{},current:null};
-let S=null,teacher=sessionStorage.getItem('hailT')==='1',view='P';
-const persist=()=>localStorage.setItem(KEY,JSON.stringify(DB));
+/* ================= 儲存（自動儲存＋備份復原） ================= */
+let storageOK=true;
+try{localStorage.setItem('__t','1');localStorage.removeItem('__t');}catch(e){storageOK=false;}
+if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{});
+let DB={pin:'1234',students:{},current:null},UNDO={};
+try{DB=JSON.parse(localStorage.getItem(KEY))||DB;}catch(e){}
+try{UNDO=JSON.parse(localStorage.getItem(UKEY))||{};}catch(e){}
+let S=null,teacher=sessionStorage.getItem('hailT')==='1',view='P',lastSaved=0;
+function persist(){
+  try{localStorage.setItem(KEY,JSON.stringify(DB));storageOK=true;lastSaved=Date.now();}catch(e){storageOK=false;}
+  updSaveState();
+}
+function updSaveState(){
+  const el=$('saveState');
+  if(!storageOK){el.textContent='⚠️ 未能儲存！';el.className='err';return;}
+  el.className='';el.textContent=lastSaved?'✔ 已自動儲存 '+new Date(lastSaved).toLocaleTimeString('zh-HK',{hour:'2-digit',minute:'2-digit',second:'2-digit'}):'—';
+}
 function save(){if(!S)return;S.updated=Date.now();S.started=true;DB.students[S.id]=S;persist();}
+function persistUndo(){try{localStorage.setItem(UKEY,JSON.stringify(UNDO));}catch(e){const k=Object.keys(UNDO);if(k.length){UNDO[S?.id]=(UNDO[S?.id]||[]).slice(-5);try{localStorage.setItem(UKEY,JSON.stringify(UNDO));}catch(_){}}}}
+function snapshot(label){
+  if(!S)return;const arr=UNDO[S.id]=UNDO[S.id]||[];
+  const data=JSON.stringify({...S,tc:undefined});
+  if(arr.length&&arr[arr.length-1].data===data)return;
+  arr.push({label,time:Date.now(),data});if(arr.length>20)arr.shift();persistUndo();updUndoBtn();
+}
+function updUndoBtn(){const n=S?(UNDO[S.id]||[]).length:0;$('bUndo').disabled=!n;$('bUndo').title=n?`復原（${n} 個備份）`:'沒有可復原的操作';}
+function undo(){
+  const arr=S&&UNDO[S.id];if(!arr||!arr.length){toast('沒有可復原的操作。');return;}
+  const snap=arr.pop();persistUndo();
+  const tc=S.tc;const restored=JSON.parse(snap.data);restored.tc=tc;restored.updated=Date.now();
+  DB.students[S.id]=restored;persist();
+  const keepView=view;openStudent(S.id,true);if(keepView!=='T'&&unlocked(keepView))go(keepView,true);
+  toast(`↩️ 已復原：${snap.label}（${new Date(snap.time).toLocaleTimeString('zh-HK',{hour:'2-digit',minute:'2-digit'})}）`);
+}
+$('bUndo').onclick=undo;
+setInterval(()=>{if(S&&S.started&&(UNDO[S.id]||[]).every(u=>Date.now()-u.time>180000))snapshot('自動備份');},180000);
+window.addEventListener('pagehide',()=>{if(S)persist();});
+document.addEventListener('visibilitychange',()=>{if(document.hidden){if(S)persist();paused=true;$('bPause').textContent='▶️ 繼續';}});
+
+/* 提示訊息 */
+let toastTimer=null;
+function toast(msg,withUndo){
+  $('toastMsg').textContent=msg;$('toastUndo').style.display=withUndo?'':'none';
+  $('toast').classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').classList.remove('show'),withUndo?7000:3500);
+}
+$('toastUndo').onclick=()=>{$('toast').classList.remove('show');undo();};
+
+/* ================= 學生資料 ================= */
 const mkId=(c,n)=>`${c.trim().toUpperCase()}-${String(n).padStart(2,'0')}`;
 function newStudent(cls,no,name,extra){
   return Object.assign({id:mkId(cls,no),cls:cls.trim().toUpperCase(),no:+no,name:name||'',f:{},iv:'',dv:'',ctrl:{T:28,U:8,W:80},vals:['','','',''],
-    trials:[],stage:'P',quiz:{},tc:{},created:Date.now(),updated:Date.now(),started:false},extra||{});
+    trials:[],stage:'P',quiz:{},tc:{},ui:{P:0,D:0,A:0,R:0,seen:{}},created:Date.now(),updated:Date.now(),started:false},extra||{});
 }
+function ensureDemo(){if(!DB.students['T-DEMO'])DB.students['T-DEMO']=newStudent('T','0','教師示範',{id:'T-DEMO',demo:true});persist();}
 
-/* ================= 狀態判斷（可用於任何學生） ================= */
+/* ================= 狀態判斷 ================= */
 function planReady(st=S){const v=st.vals.filter(x=>x!==''&&!isNaN(x));return !!(st.iv&&st.dv&&st.f.predDir&&v.length>=3&&new Set(v).size===v.length);}
 const doneTrials=(st=S)=>st.trials.filter(Boolean).length;
 const plannedN=(st=S)=>st.vals.filter(x=>x!=='').length;
@@ -461,14 +551,75 @@ const quizAnswered=st=>Object.keys(st.quiz||{}).length;
 const quizScore=st=>Object.entries(st.quiz||{}).filter(([i,a])=>Q[i]&&Q[i].a===a).length;
 const rDone=(st=S)=>aDone(st)&&!!((st.f.improve||'').trim()||(st.f.apply||'').trim())&&quizAnswered(st)===Q.length;
 const stageDoneOf=(s,st=S)=>({P:planReady,D:dDone,A:aDone,R:rDone}[s](st));
+const filled=v=>!!String(v||'').trim();
+const seen=(st,k)=>!!(st.ui&&st.ui.seen&&st.ui.seen[k]);
+/* 每個步驟的完成條件 */
+const SD={
+  P:[st=>filled(st.f.observe)||filled(st.f.wonder),st=>filled(st.f.question),st=>!!(st.iv&&st.dv),st=>!!st.f.predDir,planReady],
+  D:[dDone,st=>dDone(st)&&st.trials.filter(Boolean).every(r=>filled(r.note))],
+  A:[st=>dDone(st)&&seen(st,'A0'),st=>!!st.f.patOK,st=>filled(st.f.predReflect),st=>filled(st.f.claim)],
+  R:[st=>seen(st,'R0'),st=>filled(st.f.improve)||filled(st.f.apply),st=>skills.every((_,i)=>st.f['sk'+i]),st=>quizAnswered(st)===Q.length,st=>seen(st,'R4')]};
+/* 按「下一步」前必須完成的條件 */
+const NEED={P:['','請先寫出或選擇探究問題。','請先選擇「改變的因素」和「觀察的結果」。','請先選擇你的預測。','請設定最少 3 個不同的試驗數值。'],
+  D:['請先完成最少 3 次試驗。',''],A:['','','','請先寫下你的結論。'],R:['','','','','']};
+/* 折疊時顯示的摘要 */
+const SUM={
+  P:[st=>'',st=>st.f.question||'',st=>st.iv?`${IV[st.iv].name} → ${DVS[st.dv]||'?'}`:'',st=>st.f.predDir?`${DVS[st.dv]||''}會${dirTxt[st.f.predDir]}`:'',st=>st.iv?st.vals.filter(v=>v!=='').map(v=>fmtV(st.iv,v)).join('、'):''],
+  D:[st=>st.iv?`${doneTrials(st)}/${plannedN(st)} 次完成`:'',st=>''],
+  A:[st=>'',st=>st.f.patOK||'',st=>'',st=>st.f.claim||''],
+  R:[st=>'',st=>'',st=>'',st=>quizAnswered(st)?`${quizScore(st)}/${Q.length} 分`:'',st=>'']};
 function unlocked(s){
   if(s==='T')return teacher;
   if(teacher)return true;
   return {P:true,D:planReady(S),A:dDone(S),R:aDone(S)}[s];
 }
 
-/* ================= 登入／登出 ================= */
-function showLogin(msg){$('login').style.display='flex';$('lgMsg').textContent=msg||'';}
+/* ================= 折疊步驟 ================= */
+const stepsOf=s=>[...$(s).querySelectorAll('.step')];
+['P','D','A','R'].forEach(s=>{
+  const steps=stepsOf(s);
+  steps.forEach((st,i)=>{
+    st.querySelector('.sh').onclick=()=>{if(st.classList.contains('open'))closeSteps(s);else openStep(s,i,true);};
+    const nav=document.createElement('div');nav.className='navbtns noprint';
+    const last=i===steps.length-1;
+    nav.innerHTML=`<button class="btn bG prev" ${i===0?'style="visibility:hidden"':''}>◀ 上一步</button>`+
+      `<button class="btn b${s} next">${last?(NEXT_STAGE[s]?`完成，進入 ${NEXT_STAGE[s]} 階段 ▶`:'🎉 完成探究'):'下一步 ▶'}</button>`;
+    st.querySelector('.sb').appendChild(nav);
+    nav.querySelector('.prev').onclick=()=>openStep(s,i-1,true);
+    nav.querySelector('.next').onclick=()=>{
+      const need=NEED[s][i];
+      if(need&&!teacher&&!SD[s][i](S)){toast('⚠️ '+need);return;}
+      if(!last)openStep(s,i+1,true);
+      else if(NEXT_STAGE[s])go(NEXT_STAGE[s]);
+      else{toast(rDone(S)?'🎉 你已完成整個探究！記得按「📤 匯出」交給老師。':'還有部分內容未完成（✓ 表示已完成），請檢查各步驟。');}
+    };
+  });
+});
+function closeSteps(s){stepsOf(s).forEach(x=>x.classList.remove('open'));refreshSteps();}
+function openStep(s,i,scroll,quiet){
+  const steps=stepsOf(s);if(i<0||i>=steps.length)return;
+  steps.forEach((x,j)=>x.classList.toggle('open',j===i));
+  if(S){S.ui[s]=i;S.ui.seen[s+i]=true;if(!quiet)save();}
+  if(s==='A'&&i===0)drawChart();
+  if(s==='R'&&i===0)$('report').innerHTML=reportHTML(S);
+  if(s==='D'&&i===0)lockSliders();
+  refreshSteps();
+  if(scroll)setTimeout(()=>steps[i].scrollIntoView({behavior:'smooth',block:'start'}),30);
+}
+function refreshSteps(){
+  if(!S)return;
+  ['P','D','A','R'].forEach(s=>stepsOf(s).forEach((st,i)=>{
+    const d=SD[s][i](S);st.querySelector('.stt').textContent=d?'✓':'';
+    st.querySelector('.sum').textContent=st.classList.contains('open')?'':(SUM[s][i](S)||'');
+  }));
+  const sn=$('subnav');
+  if(view==='T'){sn.innerHTML='';return;}
+  sn.innerHTML=stepsOf(view).map((st,i)=>`<button class="sub ${st.classList.contains('open')?'on':''}" data-i="${i}"><i>${SD[view][i](S)?'✅':'○'}</i>${st.querySelector('.num').textContent} ${st.querySelector('.ttl').textContent}</button>`).join('');
+  sn.querySelectorAll('.sub').forEach(b=>b.onclick=()=>openStep(view,+b.dataset.i,true));
+}
+
+/* ================= 登入／登出／還原 ================= */
+function showLogin(msg){$('login').style.display='flex';$('lgMsg').textContent=msg||'';$('storeWarn').style.display=storageOK?'none':'block';}
 $('lgGo').onclick=()=>{
   const c=$('lgCls').value.trim(),n=$('lgNo').value.trim(),nm=$('lgName').value.trim();
   if(!c||!n){$('lgMsg').textContent='請輸入班別和學號。';return;}
@@ -480,107 +631,143 @@ $('lgGo').onclick=()=>{
     if(!nm){$('lgMsg').textContent='第一次登入，請輸入姓名。';return;}
     st=DB.students[id]=newStudent(c,n,nm);
   }
-  st.started=true;st.updated=Date.now();persist();openStudent(id);$('login').style.display='none';
+  st.started=true;st.updated=Date.now();persist();$('login').style.display='none';openStudent(id);
+  toast(st.trials.length||filled(st.f.question)?`👋 歡迎回來，${st.name}！已接續上次的進度。`:`👋 你好，${st.name}！你的輸入會自動儲存。`);
 };
 ['lgCls','lgNo','lgName'].forEach(i=>$(i).addEventListener('keydown',e=>{if(e.key==='Enter')$('lgGo').click();}));
-$('lgTeacher').onclick=()=>{if(teacherLogin()){$('login').style.display='none';}};
+$('lgRestore').onclick=()=>$('lgFile').click();
+$('lgFile').onchange=async e=>{
+  const file=e.target.files[0];e.target.value='';if(!file)return;
+  let st;try{const d=JSON.parse(await file.text());st=d.type==='hailPDAR-student'?d.student:null;}catch(err){}
+  if(!st||!st.id){alert('這不是有效的進度檔案。');return;}
+  const ex=DB.students[st.id];
+  if(ex&&ex.started&&(ex.updated||0)>(st.updated||0)&&!confirm(`這部 iPad 上 ${st.id} 的紀錄比檔案更新。\n確定要用檔案覆蓋嗎？（舊紀錄會備份，可按「復原」取回）`))return;
+  if(ex&&ex.started){const keep=S;S=ex;snapshot('從檔案還原前的紀錄');S=keep;}
+  DB.students[st.id]={...st,tc:{...(st.tc||{}),...((ex&&ex.tc)||{})}};persist();
+  $('login').style.display='none';openStudent(st.id);toast(`📂 已還原 ${st.id} ${st.name} 的進度。`);
+};
+$('lgTeacher').onclick=()=>{if(teacherLogin())$('login').style.display='none';};
 function teacherLogin(){
   const p=prompt('請輸入教師密碼：');if(p===null)return false;
   if(p!==DB.pin){alert('密碼不正確。');return false;}
   teacher=true;sessionStorage.setItem('hailT','1');
-  if(!S){if(!DB.students['T-DEMO'])DB.students['T-DEMO']=newStudent('T','0','教師示範',{id:'T-DEMO',demo:true});persist();openStudent('T-DEMO');}
+  if(!S){ensureDemo();openStudent('T-DEMO');}
   applyTeacher();go('T');return true;
 }
 function endTeacher(){
   teacher=false;sessionStorage.removeItem('hailT');
   if(S&&S.demo){logout();return;}
-  applyTeacher();go(S.stage||'P');
+  applyTeacher();go(unlocked(S.stage)?S.stage:'P');
 }
 $('bTeacher').onclick=()=>{teacher?endTeacher():teacherLogin();};
 function logout(){
-  S=null;DB.current=null;persist();trial=null;
+  if(S)persist();S=null;DB.current=null;persist();trial=null;
   if(teacher){teacher=false;sessionStorage.removeItem('hailT');}
   applyTeacher();$('lgCls').value='';$('lgNo').value='';$('lgName').value='';showLogin();
 }
-$('bLogout').onclick=()=>{if(confirm('確定登出？（數據已自動儲存）'))logout();};
+$('bLogout').onclick=()=>{if(confirm('確定登出？\n你的進度已自動儲存，下次用同樣的班別和學號登入就可以繼續。'))logout();};
 function applyTeacher(){
   $('btnT').style.display=teacher?'':'none';
-  $('teacherNotes').style.display=teacher?'':'none';
-  if(!teacher)$('teacherNotes').open=false;
-  $('tmodeTag').style.display=teacher?'':'none';
-  $('bTeacher').textContent=teacher?'結束教師模式':'🧑‍🏫 教師模式';
-  $('bExportMe').style.display=S&&!S.demo?'':'none';
+  $('teacherNotes').style.display=teacher?'block':'none';if(!teacher)$('teacherNotes').open=false;
+  $('tmTag').style.display=teacher?'block':'none';
+  $('bTeacher').innerHTML=teacher?'🔒<span class="txt"> 結束教師</span>':'🧑‍🏫<span class="txt"> 教師</span>';
+  $('bExportMe').disabled=!(S&&!S.demo);
   const b=$('asBanner');
-  if(teacher&&S&&!S.demo){b.style.display='block';b.textContent=`🧑‍🏫 教師正以 ${S.id} ${S.name} 的身份查看／記錄數據（所有改動會儲存到該學生的紀錄）`;}
-  else b.style.display='none';
+  if(teacher&&S&&!S.demo){b.style.display='block';b.textContent=`🧑‍🏫 教師正以 ${S.id} ${S.name} 的身份查看／記錄（改動會儲存到該學生的紀錄）`;}else b.style.display='none';
   $('who').textContent=S?(S.demo?'🧑‍🏫 教師示範帳戶':`👤 ${S.id} ${S.name}`):'';
-  refreshAll();
+  updUndoBtn();refreshAll();
 }
 
 /* ================= 載入學生資料到介面 ================= */
-function openStudent(id){
+function openStudent(id,noNav){
   S=DB.students[id];DB.current=id;persist();
+  S.ui=S.ui||{P:0,D:0,A:0,R:0,seen:{}};S.ui.seen=S.ui.seen||{};S.quiz=S.quiz||{};S.tc=S.tc||{};
   trial=null;resetSim();
   document.querySelectorAll('[data-k]').forEach(el=>{const v=S.f[el.dataset.k];if(el.type==='checkbox')el.checked=!!v;else el.value=v??'';});
   document.querySelectorAll('input[name=q]').forEach(r=>r.checked=S.f.qChoice===r.value);
-  $('iv').value=S.iv;$('dv').value=S.dv;$('patDV').value=S.dv||'hail';$('patDV').dataset.touched='';$('patFb').innerHTML='';
+  $('iv').value=S.iv;$('dv').value=S.dv;$('patDV').value=S.dv||'hail';$('patDV').dataset.touched='';$('patFb').innerHTML='';$('patDir').value='';
   buildCtrlSet();fillVals();buildSelf();buildQuiz();
   if(S.iv&&S.vals[0]!==''){const p=trialParams(0);setSliders(p.T,p.U,p.W);}else readCtrl();
   $('free').checked=false;lockSliders();$('tStatus').textContent='—';$('tBar').style.width='0';
+  ['P','D','A','R'].forEach(s=>openStep(s,S.ui[s]||0,false,true));
   applyTeacher();
-  go(teacher&&view==='T'?'T':(unlocked(S.stage)?S.stage:'P'));
+  if(!noNav)go(teacher&&view==='T'?'T':(unlocked(S.stage)?S.stage:'P'),true);
 }
 
-/* ================= 匯出／下載 ================= */
-function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);}
-$('bExportMe').onclick=()=>{if(!S||S.demo)return;save();
-  download(`${S.id}_${S.name}_冰雹探究.json`,JSON.stringify({type:'hailPDAR-student',version:1,student:S}),'application/json');
-  alert('已下載你的數據檔案，請按老師指示交回。');};
+/* ================= 匯出（iPad 分享／下載） ================= */
+function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);}
+async function shareFile(name,text,type){
+  try{const file=new File([text],name,{type});
+    if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return true;}
+  }catch(e){if(e.name==='AbortError')return false;}
+  download(name,text,type);return true;
+}
+$('bExportMe').onclick=()=>{if(S&&!S.demo)$('exportBox').style.display='flex';};
+$('closeExport').onclick=()=>$('exportBox').style.display='none';
+$('doExport').onclick=async()=>{save();
+  const ok=await shareFile(`${S.id}_${S.name}_冰雹探究.json`,JSON.stringify({type:'hailPDAR-student',version:2,exported:Date.now(),student:S}),'application/json');
+  if(ok){S.exported=Date.now();persist();$('exportBox').style.display='none';toast('📤 已匯出進度檔案。');}};
 
 /* ================= 階段導航 ================= */
-function go(s){
+function go(s,silent){
   if(!S)return;
-  if(!unlocked(s)){alert({D:'請先完成「提問和規劃」：選擇改變的因素和觀察的結果、完成預測，並設定最少 3 個不同的試驗數值。',
-    A:'請先完成最少 3 次試驗。',R:'請先在 A4 寫下你的結論。',T:'只有教師可以進入。'}[s]);return;}
+  if(!unlocked(s)){if(!silent)toast('🔒 '+{D:'請先完成「P 提問和規劃」的所有步驟。',A:'請先在 D 階段完成最少 3 次試驗。',R:'請先在 A4 寫下你的結論。',T:'只有教師可以進入。'}[s]);return;}
   view=s;if(s!=='T'&&S.stage!==s){S.stage=s;save();}
   document.querySelectorAll('section.stage').forEach(x=>x.classList.toggle('active',x.id===s));
-  refreshAll();window.scrollTo({top:0,behavior:'smooth'});
-  if(s==='A')drawChart();if(s==='R')$('report').innerHTML=reportHTML(S);if(s==='T')renderDash();
+  $('stageInfo').textContent=STAGE_INFO[s];
+  if(s!=='T'){const i=S.ui[s]||0;openStep(s,i,false,true);}
+  refreshAll();$('main').scrollTo({top:0});
+  if(s==='T')renderDash();
 }
-document.querySelectorAll('.stepper button[data-s]').forEach(b=>b.onclick=()=>go(b.dataset.s));
-$('toD').onclick=()=>go('D');$('toA').onclick=()=>go('A');$('toR').onclick=()=>go('R');
+document.querySelectorAll('.sbtn').forEach(b=>b.onclick=()=>go(b.dataset.s));
 
-/* ================= 通用輸入綁定 ================= */
-document.querySelectorAll('[data-k]').forEach(el=>el.addEventListener('input',()=>{
-  if(!S)return;S.f[el.dataset.k]=el.type==='checkbox'?el.checked:el.value;save();refreshAll();}));
+/* ================= 通用輸入綁定（自動儲存＋防誤刪） ================= */
+document.querySelectorAll('[data-k]').forEach(el=>{
+  el.addEventListener('focus',()=>{el.dataset.before=el.type==='checkbox'?'':(S?.f[el.dataset.k]||'');});
+  el.addEventListener('input',()=>{
+    if(!S)return;const k=el.dataset.k;
+    if(el.type!=='checkbox'){const old=String(S.f[k]||'');
+      if(old.length-el.value.length>=15&&!el._snapped){snapshot(`「${el.dataset.label||k}」被刪除的文字`);el._snapped=true;toast(`已刪除「${el.dataset.label||k}」的一大段文字。`,true);}}
+    S.f[k]=el.type==='checkbox'?el.checked:el.value;save();refreshAll();
+  });
+  el.addEventListener('blur',()=>{el._snapped=false;});
+});
 
 /* ================= P 階段 ================= */
 document.querySelectorAll('input[name=q]').forEach(r=>r.onchange=()=>{
+  if(S.f.qChoice&&S.f.qChoice!==r.value&&(doneTrials()||S.f.claim))snapshot('更改探究問題前');
+  const had=doneTrials();
   S.f.qChoice=r.value;S.f.question=QTXT[r.value];document.querySelector('[data-k=question]').value=QTXT[r.value];
-  setIV(r.value);S.dv=QDV[r.value];$('dv').value=S.dv;save();refreshAll();});
-function setIV(k){
+  setIV(r.value,true);S.dv=QDV[r.value];$('dv').value=S.dv;save();refreshAll();
+  if(had)toast('已更改探究問題，試驗數據已清除。',true);
+});
+function setIV(k,noSnap){
+  if(k===S.iv)return;
+  const had=doneTrials();if(had&&!noSnap)snapshot('更改「改變的因素」前');
   S.iv=k;$('iv').value=k;
   if(k){S.vals=IV[k].def.map(String);S.ctrl={...{T:28,U:8,W:80},...IV[k].ctrl};S.trials=[];}
   save();buildCtrlSet();fillVals();
+  if(had&&!noSnap)toast('已更改「改變的因素」，試驗數據已清除。',true);
 }
 $('iv').onchange=e=>{setIV(e.target.value);refreshAll();};
 $('dv').onchange=e=>{S.dv=e.target.value;save();refreshAll();};
+function clearTrialsWithBackup(label){if(doneTrials()){snapshot(label);S.trials=[];toast('設定已更改，舊的試驗數據已清除。',true);}}
 function buildCtrlSet(){
   const box=$('ctrlSet');
   if(!S||!S.iv){box.innerHTML='<small>請先選擇改變的因素。</small>';return;}
   box.innerHTML=Object.keys(IV).filter(k=>k!==S.iv).map(k=>
-    `<div style="margin-bottom:6px">${IV[k].name}：<input type="number" data-c="${k}" min="${IV[k].min}" max="${IV[k].max}" value="${S.ctrl[k]}"> ${IV[k].unit}</div>`).join('')+'<small>所有試驗都使用這些數值。</small>';
-  box.querySelectorAll('[data-c]').forEach(i=>i.oninput=()=>{const r=IV[i.dataset.c];
-    S.ctrl[i.dataset.c]=Math.max(r.min,Math.min(r.max,+i.value));S.trials=[];save();refreshAll();});
+    `<div style="margin-bottom:6px">${IV[k].name}：<input type="number" inputmode="decimal" data-c="${k}" min="${IV[k].min}" max="${IV[k].max}" value="${S.ctrl[k]}"> ${IV[k].unit}</div>`).join('')+'<small>所有試驗都使用這些數值。</small>';
+  box.querySelectorAll('[data-c]').forEach(i=>i.oninput=()=>{if(i.value==='')return;const r=IV[i.dataset.c];
+    clearTrialsWithBackup('更改保持不變的因素前');S.ctrl[i.dataset.c]=Math.max(r.min,Math.min(r.max,+i.value));save();refreshAll();});
 }
 function fillVals(){document.querySelectorAll('.pv').forEach((el,i)=>{el.value=S?.vals[i]??'';if(S?.iv){el.min=IV[S.iv].min;el.max=IV[S.iv].max;}});}
 document.querySelectorAll('.pv').forEach((el,i)=>el.oninput=()=>{
   let v=el.value;if(v!==''&&S.iv)v=String(Math.max(IV[S.iv].min,Math.min(IV[S.iv].max,+v)));
-  S.vals[i]=v;S.trials=[];save();refreshAll();});
+  clearTrialsWithBackup('更改試驗數值前');S.vals[i]=v;save();refreshAll();});
 function planCheck(){
   const v=S.vals.filter(x=>x!=='');
-  const items=[[!!S.f.question,'已寫出探究問題'],[!!S.iv,'已選擇「改變的因素」（只改變一個）'],[!!S.dv,'已選擇「觀察的結果」'],
-    [!!S.iv,'其他因素保持不變（控制變項已設定）'],[!!S.f.predDir,'已作出預測'],[!!(S.f.predWhy||'').trim(),'已寫出預測的原因（建議）'],
+  const items=[[filled(S.f.question),'已寫出探究問題'],[!!S.iv,'已選擇「改變的因素」（只改變一個）'],[!!S.dv,'已選擇「觀察的結果」'],
+    [!!S.iv,'其他因素保持不變'],[!!S.f.predDir,'已作出預測'],[filled(S.f.predWhy),'已寫出預測的原因（建議）'],
     [v.length>=3&&new Set(v).size===v.length,'最少 3 個不同的試驗數值']];
   $('planCheck').innerHTML=items.map(([ok,t])=>`<li class="${ok?'ok':'no'}">${ok?'✔':'✘'} ${t}</li>`).join('');
 }
@@ -595,13 +782,12 @@ const sT=$('sT'),sU=$('sU'),sW=$('sW');
 function setSliders(T,u,w){sT.value=T;sU.value=u;sW.value=w;readCtrl();}
 function readCtrl(){
   groundT=+sT.value;U=+sU.value;hum=+sW.value;
-  $('vT').textContent=groundT+' °C';
+  $('vT').textContent=groundT+'°C';
   $('vU').textContent=['無','很弱','很弱','弱','弱','中等','中等','強','強','很強','極強'][U]+'（'+U+'）';
-  $('vW').textContent=hum+' %';explain();
+  $('vW').textContent=hum+'%';explain();
 }
 [sT,sU,sW].forEach(s=>s.oninput=readCtrl);
-function lockSliders(){const free=$('free').checked&&!trial;
-  [[sT,'cT'],[sU,'cU'],[sW,'cW']].forEach(([s,c])=>{s.disabled=!free;$(c).classList.toggle('locked',!free);});}
+function lockSliders(){const free=$('free').checked&&!trial;[[sT,'cT'],[sU,'cU'],[sW,'cW']].forEach(([s,c])=>{s.disabled=!free;$(c).classList.toggle('locked',!free);});}
 $('free').onchange=()=>{if($('free').checked)trial=null;lockSliders();renderTrials();};
 $('bPause').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶️ 繼續':'⏸ 暫停';};
 function resetSim(){parts=[];landed=[];counts={rain:0,snow:0,graupel:0,hail:0};maxHail=0;maxLay=0;lastHail=null;updCounts();drawCut();}
@@ -648,7 +834,7 @@ function drawP(p,y){const x=p.x;
     ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
     if(p.type==='hail'){ctx.strokeStyle='#7aa7d9';ctx.lineWidth=1;const n=Math.min(p.layers+1,5);
       for(let i=1;i<=n;i++){ctx.beginPath();ctx.arc(x,y,r*i/(n+1),0,7);ctx.stroke();}}}}
-function banner(txt,col){ctx.fillStyle=col;ctx.fillRect(W-220,8,210,28);ctx.fillStyle='#fff';ctx.font='bold 14px sans-serif';ctx.fillText(txt,W-210,27);}
+function banner(txt,col){ctx.fillStyle=col;ctx.fillRect(W-230,8,220,30);ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.fillText(txt,W-220,29);}
 function draw(){
   const fH=freezeH(),g=ctx.createLinearGradient(0,0,0,GROUND);
   g.addColorStop(0,'#1e1b4b');g.addColorStop(1,groundT>0?'#9fd3f5':'#cfd8e3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
@@ -662,36 +848,36 @@ function draw(){
         ctx.beginPath();ctx.moveTo(ax,ay+14);ctx.lineTo(ax,ay);ctx.stroke();ctx.beginPath();ctx.moveTo(ax-5,ay+5);ctx.lineTo(ax,ay-3);ctx.lineTo(ax+5,ay+5);ctx.fill();}}}
   if(fH>0&&fH<TOPKM){const y=yOf(fH);ctx.setLineDash([8,6]);ctx.strokeStyle='#ff4d4d';ctx.lineWidth=2;
     ctx.beginPath();ctx.moveTo(60,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle='#ffdddd';ctx.font='bold 13px sans-serif';ctx.fillText(`0°C 線（約 ${fH.toFixed(1)} 公里）`,W-180,y-6);
-    ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='12px sans-serif';ctx.fillText('▲ 高於此線：冰不會融化',W-180,y-22);ctx.fillText('▼ 低於此線：冰會融化',W-180,y+16);}
-  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,58,GROUND);ctx.font='11px sans-serif';
-  for(let h=0;h<=TOPKM;h+=2){const y=yOf(h);ctx.fillStyle='#fff';ctx.fillText(h+' km',4,y-2);const T=tempAt(h);ctx.fillStyle=T<0?'#a5d8ff':'#ffd8a8';ctx.fillText(Math.round(T)+'°C',4,y+11);}
+    ctx.fillStyle='#ffdddd';ctx.font='bold 15px sans-serif';ctx.fillText(`0°C 線（約 ${fH.toFixed(1)} 公里）`,W-200,y-6);
+    ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='13px sans-serif';ctx.fillText('▲ 高於此線：冰不會融化',W-200,y-24);ctx.fillText('▼ 低於此線：冰會融化',W-200,y+18);}
+  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,58,GROUND);ctx.font='12px sans-serif';
+  for(let h=0;h<=TOPKM;h+=2){const y=yOf(h);ctx.fillStyle='#fff';ctx.fillText(h+' km',4,y-2);const T=tempAt(h);ctx.fillStyle=T<0?'#a5d8ff':'#ffd8a8';ctx.fillText(Math.round(T)+'°C',4,y+12);}
   parts.forEach(p=>drawP(p,yOf(p.h)));
   ctx.fillStyle=groundT>0?'#4a9d4a':'#f5f9ff';ctx.fillRect(0,GROUND,W,H-GROUND);
   landed.forEach(l=>{ctx.globalAlpha=Math.min(1,l.life);drawP({x:l.x,type:l.type,size:l.size,melt:0,layers:2,rot:0},GROUND+4);ctx.globalAlpha=1;});
-  ctx.fillStyle=groundT>0?'#fff':'#333';ctx.font='bold 13px sans-serif';ctx.fillText(`地面 ${groundT}°C`,8,H-12);
-  if(trial)banner(`🧪 第 ${trial.i+1} 次試驗進行中`,'rgba(47,133,90,.9)');
-  else if($('free').checked)banner('🔓 自由探索（不記錄）','rgba(192,86,33,.9)');
+  ctx.fillStyle=groundT>0?'#fff':'#333';ctx.font='bold 15px sans-serif';ctx.fillText(`地面 ${groundT}°C`,8,H-12);
+  if(trial)banner(`🧪 第 ${trial.i+1} 次試驗進行中`,'rgba(47,133,90,.92)');
+  else if($('free').checked)banner('🔓 自由探索（不記錄）','rgba(192,86,33,.92)');
+  if(paused){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';ctx.fillText('⏸ 已暫停',W/2-60,H/2);}
 }
 function updCounts(){
   ['Rain','Snow','Graupel','Hail'].forEach(k=>$('c'+k).textContent=counts[k.toLowerCase()]);
-  $('maxHail').textContent=maxHail?`約 ${maxHail.toFixed(0)} 毫米`+(maxHail>=25?'（像乒乓球）':maxHail>=10?'（像波子）':'（像豆子）'):'—';
-  $('maxLay').textContent=maxLay?maxLay+' 層':'—';
+  $('maxHail').textContent=maxHail?`${maxHail.toFixed(0)} 毫米`:'—';$('maxLay').textContent=maxLay?maxLay+' 層':'—';
   if(trial){$('tBar').style.width=(trial.el/TRIAL_DUR*100)+'%';$('tStatus').textContent=`第 ${trial.i+1} 次：${Math.round(trial.el/TRIAL_DUR*100)}%`;}
 }
 function drawCut(){
   const c=$('cut').getContext('2d');c.clearRect(0,0,160,160);
-  if(!lastHail){$('cutText').innerHTML='等待冰雹落地……<br>冰雹落地後，這裏會顯示它的切面。';return;}
+  if(!lastHail){$('cutText').innerHTML='冰雹落地後，這裏會顯示它的切面。';return;}
   const n=Math.max(2,Math.min(lastHail.layers,10));
   for(let i=n;i>=1;i--){c.fillStyle=i%2?'rgba(240,248,255,.95)':'rgba(170,205,240,.9)';c.beginPath();c.arc(80,80,70*i/n,0,7);c.fill();}
   c.fillStyle='#555';c.beginPath();c.arc(80,80,5,0,7);c.fill();
-  $('cutText').innerHTML=`直徑約 <b>${lastHail.size.toFixed(0)} 毫米</b>，共 <b>${lastHail.layers}</b> 層冰。<br>中心是最初的小冰粒；每多一層，代表它被上升氣流<b>帶上高空多一次</b>。`;
+  $('cutText').innerHTML=`直徑約 <b>${lastHail.size.toFixed(0)} 毫米</b>，<b>${lastHail.layers}</b> 層冰。每一層代表被<b>帶上高空一次</b>。`;
 }
 function explain(){
   const fH=freezeH();let s='';
-  if(U>=6)s=`🌬️ <b>上升氣流很強</b>：留意冰粒怎樣在雲中<b>上上落落</b>？冰雹落經 0°C 線（約 ${fH.toFixed(1)} 公里）以下時有沒有融化？`;
-  else if(U>=4)s=`🌬️ 上升氣流<b>中等</b>：冰粒能長多大？它們是霰還是冰雹？`;
-  else s=`🌬️ 上升氣流<b>很弱</b>：水滴能被帶到 0°C 以下的高空嗎？留意落到地面的是什麼？`;
+  if(U>=6)s=`🌬️ 上升氣流<b>很強</b>：冰粒怎樣在雲中<b>上上落落</b>？冰雹落經 0°C 線（約 ${fH.toFixed(1)} 公里）以下時有沒有融化？`;
+  else if(U>=4)s=`🌬️ 上升氣流<b>中等</b>：冰粒能長多大？是霰還是冰雹？`;
+  else s=`🌬️ 上升氣流<b>很弱</b>：水滴能被帶到 0°C 以下的高空嗎？`;
   if(groundT>=30)s+=`<br>🌡️ 地面很熱，0°C 線很高，小冰粒容易在落下途中融化。`;
   if(hum<30)s+=`<br>💧 水氣很少，雲裏的水滴也很少。`;
   $('explain').innerHTML=s;
@@ -700,6 +886,7 @@ function explain(){
 /* ================= D 階段：試驗 ================= */
 function trialParams(i){const p={...S.ctrl};p[S.iv]=+S.vals[i];return p;}
 function startTrial(i){
+  if(S.trials[i])snapshot(`重做第 ${i+1} 次試驗前`);
   $('free').checked=false;const p=trialParams(i);setSliders(p.T,p.U,p.W);resetSim();
   trial={i,el:0,sid:S.id};paused=false;$('bPause').textContent='⏸ 暫停';lockSliders();renderTrials();
 }
@@ -709,27 +896,32 @@ function finishTrial(){
   trial=null;save();lockSliders();refreshAll();
   const nxt=S.vals.findIndex((v,j)=>v!==''&&!S.trials[j]);
   $('tStatus').textContent=`第 ${i+1} 次完成 ✓`+(nxt>=0?`，請進行第 ${nxt+1} 次`:'，全部完成！');$('tBar').style.width='100%';
+  toast(nxt>=0?`✅ 第 ${i+1} 次試驗完成，數據已儲存。`:'🎉 全部試驗完成！請按「下一步」記錄觀察。');
 }
 function renderTrials(){
-  if(!S||!S.iv){$('trialList').innerHTML='請先完成規劃。';return;}
+  if(!S||!S.iv){$('trialList').innerHTML='<small>請先完成 P 階段的規劃。</small>';return;}
   $('trialList').innerHTML=S.vals.map((v,i)=>v===''?'':
-    `<div style="display:flex;justify-content:space-between;align-items:center;margin:3px 0">
-      <span>第 ${i+1} 次：${IV[S.iv].name} = <b>${fmtV(S.iv,v)}</b> ${S.trials[i]?'✅':''}${trial&&trial.i===i?' ⏳':''}</span>
+    `<div class="trow"><span>第 ${i+1} 次：<b>${fmtV(S.iv,v)}</b> ${S.trials[i]?'✅':''}${trial&&trial.i===i?' ⏳':''}</span>
       <button class="btn sm ${S.trials[i]?'bG':'bD'}" data-t="${i}" ${trial?'disabled':''}>${S.trials[i]?'重做':'▶ 開始'}</button></div>`).join('')+
-    `<small>保持不變：${Object.keys(S.ctrl).filter(k=>k!==S.iv).map(k=>IV[k].name+' '+fmtV(k,S.ctrl[k])).join('、')}</small>`;
-  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>startTrial(+b.dataset.t));
+    `<small style="color:#4a5568">改變：${IV[S.iv].name}｜不變：${Object.keys(S.ctrl).filter(k=>k!==S.iv).map(k=>IV[k].name+' '+fmtV(k,S.ctrl[k])).join('、')}</small>`;
+  document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;
+    if(S.trials[i]&&!confirm(`重做第 ${i+1} 次試驗會取代舊數據（可按「復原」取回），確定嗎？`))return;startTrial(i);});
 }
-const escA=s=>(s||'').replace(/"/g,'&quot;').replace(/</g,'&lt;');
 function dataRows(st,withNote){
   if(!st.iv)return '';
   return st.vals.map((v,i)=>{if(v==='')return'';const r=st.trials[i];
     if(!r)return `<tr><td>${i+1}</td><td>${fmtV(st.iv,v)}</td><td colspan="${withNote?6:5}" style="color:#a0aec0">尚未進行</td></tr>`;
-    return `<tr class="${trial&&trial.i===i?'cur':''}"><td>${i+1}</td><td>${fmtV(st.iv,r.v)}</td><td>${r.c.rain}</td><td>${r.c.graupel}</td><td>${r.c.hail}</td><td>${r.max||'—'}</td><td>${r.lay||'—'}</td>`+
+    return `<tr class="${trial&&trial.i===i&&st===S?'cur':''}"><td>${i+1}</td><td>${fmtV(st.iv,r.v)}</td><td>${r.c.rain}</td><td>${r.c.graupel}</td><td>${r.c.hail}</td><td>${r.max||'—'}</td><td>${r.lay||'—'}</td>`+
       (withNote===true?`<td><input type="text" data-n="${i}" value="${escA(r.note)}" placeholder="例如：冰粒在雲中上上落落了很多次"></td>`:withNote==='txt'?`<td>${esc(r.note)}</td>`:'')+'</tr>';}).join('');
 }
 function renderData(){
+  const a=document.activeElement;if(a&&a.dataset&&a.dataset.n!=null)return; // 輸入中不重繪，避免打斷
   $('dataD').innerHTML=dataRows(S,true);$('dataA').innerHTML=dataRows(S,false);
-  document.querySelectorAll('[data-n]').forEach(el=>el.oninput=()=>{S.trials[+el.dataset.n].note=el.value;save();});
+  document.querySelectorAll('[data-n]').forEach(el=>{
+    el.oninput=()=>{const r=S.trials[+el.dataset.n];const old=r.note||'';
+      if(old.length-el.value.length>=15&&!el._s){snapshot(`第 ${+el.dataset.n+1} 次觀察記錄被刪除的文字`);el._s=true;toast('已刪除一大段觀察記錄。',true);}
+      r.note=el.value;save();refreshSteps();};
+    el.onblur=()=>{el._s=false;};});
 }
 
 /* ================= A 階段 ================= */
@@ -744,66 +936,67 @@ $('patCheck').onclick=()=>{
   const dv=$('patDV').value,dir=$('patDir').value,tr=trend(dv);
   if(!dir){$('patFb').innerHTML='<p class="no">請先選擇「增加／減少／沒有明顯改變」。</p>';return;}
   if(!tr){$('patFb').innerHTML='<p class="no">數據不足。</p>';return;}
-  const lo=tr.rows[0],hi=tr.rows[tr.rows.length-1],nm={rain:'雨滴數量',graupel:'霰的數量',hail:'冰雹數量',hailSize:'最大冰雹直徑'}[dv];
+  const lo=tr.rows[0],hi=tr.rows[tr.rows.length-1],nm=DVS[dv];
   const ev=`${IV[S.iv].name}為 ${fmtV(S.iv,lo.v)} 時，${nm}是 ${metric(lo,dv)}；為 ${fmtV(S.iv,hi.v)} 時，${nm}是 ${metric(hi,dv)}。`;
-  $('patFb').innerHTML=dir===tr.dir?`<p class="ok">✔ 數據支持你的說法！證據：${ev}</p>`:`<p class="no">✘ 數據不太支持這個說法。再看看：${ev}</p>`;
+  if(dir===tr.dir){
+    const txt=`${IV[S.iv].name}越高／強／多，${nm}${dirTxt[dir]}`;
+    S.f.patterns=S.f.patterns||[];if(!S.f.patterns.includes(txt))S.f.patterns.push(txt);
+    S.f.patOK=S.f.patOK||txt;save();refreshSteps();renderPatterns();
+    $('patFb').innerHTML=`<p class="ok">✔ 數據支持你的說法！證據：${ev}</p>`;
+  }else $('patFb').innerHTML=`<p class="no">✘ 數據不太支持這個說法。再看看：${ev}</p>`;
 };
+function renderPatterns(){const p=(S&&S.f.patterns)||[];$('patList').innerHTML=p.length?'<b>📌 我找到的規律：</b><ul style="margin:4px 0">'+p.map(x=>`<li>${esc(x)}</li>`).join('')+'</ul>':'';}
 $('autoEv').onclick=()=>{
-  const tr=trend(S.dv);if(!tr)return;
+  const tr=trend(S.dv);if(!tr){toast('未有足夠數據。');return;}
   const s=tr.rows.map(r=>`當${IV[S.iv].name}是 ${fmtV(S.iv,r.v)} 時，${DV[S.dv]}是 ${metric(r,S.dv)}`).join('；')+'。';
   const el=document.querySelector('[data-k=evidence]');el.value=(el.value?el.value+'\n':'')+s;S.f.evidence=el.value;save();
 };
 function predCompare(){
   const box=$('predCompare');if(!S.iv||!S.dv){box.innerHTML='';return;}
   const tr=trend(S.dv),pred=S.f.predDir;
-  let h=`<p>🔮 我的預測：當 <b>${IV[S.iv].name}</b> 越高／強／多，<b>${DV[S.dv]}</b> 會 <b>${dirTxt[pred]||'？'}</b>。</p>`;
+  let h=`<p style="margin-top:0">🔮 我的預測：當 <b>${IV[S.iv].name}</b> 越高／強／多，<b>${DV[S.dv]}</b> 會 <b>${dirTxt[pred]||'？'}</b>。</p>`;
   if(tr)h+=`<p>📊 實際數據：<b>${DV[S.dv]}</b> 隨 ${IV[S.iv].name} 增加而 <b>${dirTxt[tr.dir]}</b>（${tr.ys.join(' → ')}）。</p>`+
     (pred===tr.dir?'<p class="ok">✔ 結果與預測相符。</p>':'<p class="no">✘ 結果與預測不同，這也是很有價值的發現！</p>');
   box.innerHTML=h;
 }
 function drawChart(){
-  const c=$('chart'),g=c.getContext('2d'),Wc=c.width,Hc=c.height;g.clearRect(0,0,Wc,Hc);
-  const rows=S.trials.filter(Boolean).sort((a,b)=>a.v-b.v);g.font='14px sans-serif';
+  if(!S)return;const c=$('chart'),g=c.getContext('2d'),Wc=c.width,Hc=c.height;g.clearRect(0,0,Wc,Hc);
+  const rows=S.trials.filter(Boolean).sort((a,b)=>a.v-b.v);g.font='16px sans-serif';
   if(!rows.length){g.fillStyle='#718096';g.fillText('尚未有數據',20,40);return;}
   const keys=[['rain','雨','#3182ce'],['graupel','霰','#81e6d9'],['hail','冰雹','#805ad5']];
   const max=Math.max(5,...rows.flatMap(r=>keys.map(k=>r.c[k[0]])));
-  const L=50,B=Hc-50,T=40,gw=(Wc-L-20)/rows.length,bw=Math.min(44,gw/5);
+  const L=56,B=Hc-54,T=40,gw=(Wc-L-20)/rows.length,bw=Math.min(48,gw/5);
   g.strokeStyle='#4a5568';g.beginPath();g.moveTo(L,T-10);g.lineTo(L,B);g.lineTo(Wc-10,B);g.stroke();
-  for(let i=0;i<=4;i++){const y=B-(B-T)*i/4;g.fillStyle='#4a5568';g.fillText(Math.round(max*i/4),8,y+4);g.strokeStyle='#edf2f7';g.beginPath();g.moveTo(L+1,y);g.lineTo(Wc-10,y);g.stroke();}
+  for(let i=0;i<=4;i++){const y=B-(B-T)*i/4;g.fillStyle='#4a5568';g.font='14px sans-serif';g.fillText(Math.round(max*i/4),8,y+4);g.strokeStyle='#edf2f7';g.beginPath();g.moveTo(L+1,y);g.lineTo(Wc-10,y);g.stroke();}
   g.fillStyle='#4a5568';g.fillText('數量',8,T-18);
   rows.forEach((r,ri)=>{const x0=L+ri*gw+gw/2-bw*1.5;
-    keys.forEach(([k,,col],ki)=>{const h=(B-T)*r.c[k]/max;g.fillStyle=col;g.fillRect(x0+ki*bw,B-h,bw-3,h);g.fillStyle='#2d3748';g.font='12px sans-serif';g.fillText(r.c[k],x0+ki*bw+2,B-h-4);});
-    g.font='bold 14px sans-serif';g.fillStyle='#2d3748';g.fillText(`${IV[S.iv].name} ${fmtV(S.iv,r.v)}`,x0-8,B+20);
-    g.font='12px sans-serif';g.fillStyle='#6b46c1';g.fillText(`最大冰雹 ${r.max?r.max+' 毫米':'—'}｜${r.lay||0} 層`,x0-12,B+38);});
-  keys.forEach(([,n,col],i)=>{g.fillStyle=col;g.fillRect(Wc-230+i*72,10,14,14);g.fillStyle='#2d3748';g.font='13px sans-serif';g.fillText(n,Wc-212+i*72,22);});
+    keys.forEach(([k,,col],ki)=>{const h=(B-T)*r.c[k]/max;g.fillStyle=col;g.fillRect(x0+ki*bw,B-h,bw-4,h);g.fillStyle='#2d3748';g.font='13px sans-serif';g.fillText(r.c[k],x0+ki*bw+2,B-h-4);});
+    g.font='bold 15px sans-serif';g.fillStyle='#2d3748';g.fillText(`${IV[S.iv].name} ${fmtV(S.iv,r.v)}`,x0-10,B+22);
+    g.font='13px sans-serif';g.fillStyle='#6b46c1';g.fillText(`最大 ${r.max?r.max+' 毫米':'—'}｜${r.lay||0} 層`,x0-6,B+42);});
+  keys.forEach(([,n,col],i)=>{g.fillStyle=col;g.fillRect(Wc-240+i*76,10,16,16);g.fillStyle='#2d3748';g.font='14px sans-serif';g.fillText(n,Wc-220+i*76,24);});
 }
 
 /* ================= R 階段 ================= */
-const esc=s=>String(s??'').replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c])).replace(/\n/g,'<br>');
 function reportHTML(st){
-  const f=st.f;
-  if(!st.iv)return '<p>尚未完成規劃。</p>';
+  const f=st.f;if(!st.iv)return '<p>尚未完成規劃。</p>';
   const lims=[f.lim1&&'真實天氣有更多因素',f.lim2&&'模擬結果帶隨機性，只做一次可能不準確',f.lim3&&'模擬數字是簡化的'].filter(Boolean);
   return `<h3 style="margin:0">🔬 探究報告：冰雹是怎樣形成的？</h3>
-  <p>班別：${esc(st.cls)}　學號：${st.no}　姓名：${esc(st.name)}</p>
+  <p style="margin:4px 0">班別：${esc(st.cls)}　學號：${st.no}　姓名：${esc(st.name)}</p>
   <h4>探究問題</h4>${esc(f.question)||'—'}
   <h4>變數</h4>改變的因素：${IV[st.iv].name}；觀察的結果：${DV[st.dv]||'—'}；保持不變：${Object.keys(st.ctrl).filter(k=>k!==st.iv).map(k=>IV[k].name+' '+fmtV(k,st.ctrl[k])).join('、')}
   <h4>預測</h4>當${IV[st.iv].name}越高／強／多，${DV[st.dv]||'—'}會${dirTxt[f.predDir]||'？'}。原因：${esc(f.predWhy)||'—'}
-  <h4>結果</h4><table><thead><tr><th>試驗</th><th>${IV[st.iv].name}</th><th>雨</th><th>霰</th><th>冰雹</th><th>最大冰雹（毫米）</th><th>最多冰層</th><th>觀察</th></tr></thead><tbody>${dataRows(st,'txt')}</tbody></table>
-  <h4>結論</h4>${esc(f.claim)||'—'}
-  <h4>證據</h4>${esc(f.evidence)||'—'}
-  <h4>科學解釋</h4>${esc(f.reason)||'—'}
+  <h4>結果</h4><div class="tscroll"><table><thead><tr><th>試驗</th><th>${IV[st.iv].name}</th><th>雨</th><th>霰</th><th>冰雹</th><th>最大冰雹</th><th>冰層</th><th>觀察</th></tr></thead><tbody>${dataRows(st,'txt')}</tbody></table></div>
+  ${(f.patterns||[]).length?'<h4>發現的規律</h4>'+f.patterns.map(esc).join('；'):''}
+  <h4>結論</h4>${esc(f.claim)||'—'}<h4>證據</h4>${esc(f.evidence)||'—'}<h4>科學解釋</h4>${esc(f.reason)||'—'}
   <h4>預測與結果比較</h4>${esc(f.predReflect)||'—'}
   <h4>限制與改善</h4>${lims.length?'限制：'+lims.join('；')+'。':''}${esc(f.limit)}<br>改善：${esc(f.improve)||'—'}
-  <h4>生活應用</h4>${esc(f.apply)||'—'}
-  <h4>我還想探究</h4>${esc(f.newQ)||'—'}`;
+  <h4>生活應用</h4>${esc(f.apply)||'—'}<h4>我還想探究</h4>${esc(f.newQ)||'—'}`;
 }
-$('refresh').onclick=()=>$('report').innerHTML=reportHTML(S);
-$('printMe').onclick=()=>{$('report').innerHTML=reportHTML(S);$('R').classList.add('printme');window.print();$('R').classList.remove('printme');};
+$('printMe').onclick=()=>{$('report').innerHTML=reportHTML(S);document.body.classList.add('printing');window.print();setTimeout(()=>document.body.classList.remove('printing'),500);};
 function buildSelf(){
   $('selfTbl').querySelector('tbody').innerHTML=skills.map((s,i)=>`<tr><td style="text-align:left">${s}</td><td class="stars">${[1,2,3].map(n=>
     `<label><input type="radio" name="sk${i}" value="${n}" ${S.f['sk'+i]==n?'checked':''}>${'⭐'.repeat(n)}</label>`).join('')}</td></tr>`).join('');
-  document.querySelectorAll('#selfTbl input').forEach(r=>r.onchange=()=>{S.f[r.name]=r.value;save();});
+  document.querySelectorAll('#selfTbl input').forEach(r=>r.onchange=()=>{S.f[r.name]=r.value;save();refreshSteps();});
 }
 const selfAvg=st=>{const v=skills.map((_,i)=>+st.f['sk'+i]).filter(Boolean);return v.length?(v.reduce((a,b)=>a+b,0)/v.length).toFixed(1):'—';};
 function buildQuiz(){
@@ -814,129 +1007,104 @@ function buildQuiz(){
       if(j===it.a){bs[j].classList.add('right');fb.innerHTML='<span class="ok">✔ 答對了！</span>'+it.e;}
       else{bs[j].classList.add('wrong');bs[it.a].classList.add('right');fb.innerHTML='<span class="no">✘ 再想想：</span>'+it.e;}};
     it.o.forEach((o,j)=>{const b=document.createElement('button');b.className='qo';b.textContent=String.fromCharCode(65+j)+'. '+o;
-      b.onclick=()=>{if(d.dataset.done)return;S.quiz[i]=j;mark(j);save();$('score').textContent=quizScore(S);refreshAll();};d.appendChild(b);});
-    d.appendChild(fb);box.appendChild(d);
-    if(S.quiz[i]!=null)mark(S.quiz[i]);});
+      b.onclick=()=>{if(d.dataset.done)return;S.quiz[i]=j;mark(j);save();$('score').textContent=quizScore(S);refreshSteps();};d.appendChild(b);});
+    d.appendChild(fb);box.appendChild(d);if(S.quiz[i]!=null)mark(S.quiz[i]);});
   $('score').textContent=quizScore(S);
 }
-$('bQuiz').onclick=()=>{S.quiz={};save();buildQuiz();refreshAll();};
+$('bQuiz').onclick=()=>{if(!quizAnswered(S))return;if(!confirm('重新作答會清除現有答案（可按「復原」取回），確定嗎？'))return;snapshot('重做概念檢測前');S.quiz={};save();buildQuiz();refreshSteps();toast('已清除答案，可以重新作答。',true);};
 
 /* ================= 教師課堂模式 ================= */
 const realStudents=()=>Object.values(DB.students).filter(s=>!s.demo);
 function curStage(st){if(!st.started)return 'ns';if(rDone(st))return 'done';return ['P','D','A','R'].find(s=>!stageDoneOf(s,st))||'R';}
 const lvl={4:'優異',3:'良好',2:'尚可',1:'需改善'};
 function renderDash(){
-  const all=realStudents();
-  const cls=[...new Set(all.map(s=>s.cls))].sort();
-  const fc=$('fCls'),keep=fc.value;fc.innerHTML='<option value="">全部</option>'+cls.map(c=>`<option ${c===keep?'selected':''}>${c}</option>`).join('');
+  const all=realStudents();const cls=[...new Set(all.map(s=>s.cls))].sort();
+  const fc=$('fCls'),keep=fc.value;fc.innerHTML='<option value="">全部</option>'+cls.map(c=>`<option ${c===keep?'selected':''}>${esc(c)}</option>`).join('');
   const q=$('fSearch').value.trim(),fs=$('fStatus').value;
-  const list=all.filter(s=>(!fc.value||s.cls===fc.value)&&(!q||String(s.no)===q||s.name.includes(q)||s.id.includes(q.toUpperCase()))&&(!fs||curStage(s)===fs))
-    .sort((a,b)=>a.cls.localeCompare(b.cls)||a.no-b.no);
-  const base=all.filter(s=>!fc.value||s.cls===fc.value);
-  const cnt=s=>base.filter(x=>stageDoneOf(s,x)).length;
+  const list=all.filter(s=>(!fc.value||s.cls===fc.value)&&(!q||String(s.no)===q||s.name.includes(q)||s.id.includes(q.toUpperCase()))&&(!fs||curStage(s)===fs)).sort((a,b)=>a.cls.localeCompare(b.cls)||a.no-b.no);
+  const base=all.filter(s=>!fc.value||s.cls===fc.value);const cnt=s=>base.filter(x=>stageDoneOf(s,x)).length;
   const qs=base.filter(x=>quizAnswered(x)===Q.length).map(quizScore);
-  $('tStats').innerHTML=[
-    ['學生人數',base.length],['已開始',base.filter(x=>x.started).length],
-    ['完成 P 規劃',cnt('P')],['完成 D 試驗',cnt('D')],['完成 A 結論',cnt('A')],['完成 R 反思',cnt('R')],
-    ['測驗平均分',qs.length?(qs.reduce((a,b)=>a+b,0)/qs.length).toFixed(1)+' / '+Q.length:'—'],
-    ['預測符合結果',base.filter(x=>{const t=trend(x.dv,x);return t&&t.dir===x.f.predDir;}).length+' 人']
-  ].map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join('');
-  $('dash').querySelector('tbody').innerHTML=list.map(s=>{
-    const cs=curStage(s),tr=trend(s.dv,s);
+  $('tStats').innerHTML=[['學生人數',base.length],['已開始',base.filter(x=>x.started).length],['完成 P',cnt('P')],['完成 D',cnt('D')],['完成 A',cnt('A')],['完成 R',cnt('R')],
+    ['測驗平均',qs.length?(qs.reduce((a,b)=>a+b,0)/qs.length).toFixed(1)+'/'+Q.length:'—'],['預測符合',base.filter(x=>{const t=trend(x.dv,x);return t&&t.dir===x.f.predDir;}).length+' 人']]
+    .map(([k,v])=>`<div class="stat">${k}<b>${v}</b></div>`).join('');
+  $('dash').querySelector('tbody').innerHTML=list.map(s=>{const cs=curStage(s),tr=trend(s.dv,s),tc=s.tc||{};
     const badges=s.started?['P','D','A','R'].map(x=>`<span class="badge ${x} ${stageDoneOf(x,s)?'d':''} ${cs===x?'now':''}">${x}</span>`).join(''):'<span class="notstart">未開始</span>';
-    const tc=s.tc||{};const tg=['P','D','A','R'].map(x=>tc[x]||'-').join('/');
-    return `<tr><td>${esc(s.cls)}</td><td>${s.no}</td><td>${esc(s.name)}</td><td>${badges}${cs==='done'?' 🎉':''}</td>
-      <td>${s.iv?doneTrials(s)+'/'+plannedN(s):'—'}</td><td>${s.iv?IV[s.iv].name:'—'}</td>
-      <td>${tr&&s.f.predDir?(tr.dir===s.f.predDir?'✔':'✘'):'—'}</td>
-      <td class="l">${esc((s.f.claim||'').slice(0,40))||'—'}</td>
-      <td>${quizAnswered(s)?quizScore(s)+'/'+Q.length:'—'}</td><td>${selfAvg(s)}</td><td>${tg}</td>
+    return `<tr><td>${esc(s.cls)}</td><td>${s.no}</td><td>${esc(s.name)}</td><td style="white-space:nowrap">${badges}${cs==='done'?' 🎉':''}</td>
+      <td>${s.iv?doneTrials(s)+'/'+plannedN(s):'—'}</td><td>${s.iv?IV[s.iv].name:'—'}</td><td>${tr&&s.f.predDir?(tr.dir===s.f.predDir?'✔':'✘'):'—'}</td>
+      <td class="l">${esc((s.f.claim||'').slice(0,36))||'—'}</td><td>${quizAnswered(s)?quizScore(s)+'/'+Q.length:'—'}</td><td>${selfAvg(s)}</td>
+      <td>${['P','D','A','R'].map(x=>tc[x]||'-').join('/')}</td>
       <td>${s.started?new Date(s.updated).toLocaleString('zh-HK',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}):'—'}</td>
-      <td style="white-space:nowrap"><button class="btn bT sm" data-view="${s.id}">查看</button><button class="btn bG sm" data-open="${s.id}">代為記錄</button><button class="btn bW sm" data-del="${s.id}">✕</button></td></tr>`;
-  }).join('')||'<tr><td colspan="13" style="color:#a0aec0">暫時沒有學生紀錄。可「新增學生名單」或「匯入學生數據」。</td></tr>';
+      <td style="white-space:nowrap"><button class="btn bT sm" data-view="${s.id}">查看</button><button class="btn bG sm" data-open="${s.id}">代記錄</button><button class="btn bW sm" data-del="${s.id}">✕</button></td></tr>`;}).join('')
+    ||'<tr><td colspan="13" style="color:#a0aec0">暫時沒有學生紀錄。可「新增學生名單」或「匯入學生數據」。</td></tr>';
   document.querySelectorAll('[data-view]').forEach(b=>b.onclick=()=>viewStudent(b.dataset.view));
   document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>{view='P';openStudent(b.dataset.open);});
   document.querySelectorAll('[data-del]').forEach(b=>b.onclick=()=>{const s=DB.students[b.dataset.del];
-    if(confirm(`確定刪除 ${s.id} ${s.name} 的所有紀錄？`)){delete DB.students[s.id];persist();$('tDetail').style.display='none';renderDash();}});
+    if(confirm(`確定刪除 ${s.id} ${s.name} 的所有紀錄？`)){delete DB.students[s.id];delete UNDO[s.id];persistUndo();persist();$('tDetail').style.display='none';renderDash();}});
 }
 function viewStudent(id){
   const s=DB.students[id];s.tc=s.tc||{};const box=$('tDetail');box.style.display='block';
   const st=['P','D','A','R'].map(x=>`<span class="badge ${x} ${stageDoneOf(x,s)?'d':''}">${x}</span>`).join('');
   const sk=skills.map((k,i)=>`<tr><td style="text-align:left">${k}</td><td>${s.f['sk'+i]?'⭐'.repeat(+s.f['sk'+i]):'—'}</td></tr>`).join('');
-  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+  box.innerHTML=`<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px">
       <h3 style="margin:0">📄 ${s.id} ${esc(s.name)} ${st}</h3>
-      <span><button class="btn bG sm" id="dPrint">🖨️ 列印此報告</button><button class="btn bG sm" id="dClose">關閉</button></span></div>
+      <span><button class="btn bG sm" id="dPrint">🖨️ 列印</button><button class="btn bG sm" id="dClose">關閉</button></span></div>
     <div class="grid2" style="margin-top:10px">
-      <div>
-        <div class="report" id="dRep">${reportHTML(s)}
-          <h4>P1 觀察與提問</h4>發現：${esc(s.f.observe)||'—'}<br>已知道：${esc(s.f.know)||'—'}<br>想知道：${esc(s.f.wonder)||'—'}
-          <h4>概念檢測</h4>${quizAnswered(s)}/${Q.length} 題已作答，得分 ${quizScore(s)}
-          <h4>自我評估</h4><table>${sk}</table>
-        </div>
-      </div>
-      <div>
-        <div class="card" style="background:#fffff0;border:2px solid #faf089">
-          <h3>🧑‍🏫 教師評分及記錄</h3>
-          <table class="rubric"><tr><th>階段</th><th>評估重點</th><th>等級</th></tr>
-            ${[['P','提問、辨識變數、預測及規劃'],['D','按計劃進行公平測試、如實記錄'],['A','整理數據、找規律、以證據作結論'],['R','匯報、反思限制及改善、應用']].map(([k,d])=>
-              `<tr><td><b>${k}</b></td><td style="text-align:left">${d}</td><td><select data-tc="${k}"><option value="">—</option>${[4,3,2,1].map(n=>`<option value="${n}" ${s.tc[k]==n?'selected':''}>${n} ${lvl[n]}</option>`).join('')}</select></td></tr>`).join('')}
-          </table>
-          <b>課堂觀察記錄：</b><textarea data-tc="obs" placeholder="例如：能主動與組員討論變數……">${esc(s.tc.obs||'').replace(/<br>/g,'\n')}</textarea>
-          <b>給學生的評語：</b><textarea data-tc="comment" placeholder="例如：結論能引用數據，做得很好！">${esc(s.tc.comment||'').replace(/<br>/g,'\n')}</textarea>
-          <p id="tcSaved" class="ok" style="min-height:1.2em"></p>
-          <button class="btn bT" data-open2="${s.id}">✏️ 以此學生身份代為記錄數據</button>
-        </div>
-      </div>
-    </div>`;
-  box.querySelectorAll('[data-tc]').forEach(el=>el.oninput=()=>{s.tc[el.dataset.tc]=el.value;s.tc.at=Date.now();persist();$('tcSaved').textContent='✔ 已儲存';renderDash();});
+      <div class="report" id="dRep">${reportHTML(s)}
+        <h4>P1 觀察與提問</h4>發現：${esc(s.f.observe)||'—'}<br>已知道：${esc(s.f.know)||'—'}<br>想知道：${esc(s.f.wonder)||'—'}
+        <h4>概念檢測</h4>${quizAnswered(s)}/${Q.length} 題已作答，得分 ${quizScore(s)}
+        <h4>自我評估</h4><table>${sk}</table></div>
+      <div class="card" style="background:#fffff0;border:2px solid #faf089">
+        <h3>🧑‍🏫 教師評分及記錄</h3>
+        <table class="rubric"><tr><th>階段</th><th>評估重點</th><th>等級</th></tr>
+          ${[['P','提問、辨識變數、預測及規劃'],['D','按計劃進行公平測試、如實記錄'],['A','整理數據、找規律、以證據作結論'],['R','匯報、反思限制及改善、應用']].map(([k,d])=>
+            `<tr><td><b>${k}</b></td><td style="text-align:left">${d}</td><td><select data-tc="${k}"><option value="">—</option>${[4,3,2,1].map(n=>`<option value="${n}" ${s.tc[k]==n?'selected':''}>${n} ${lvl[n]}</option>`).join('')}</select></td></tr>`).join('')}</table>
+        <b>課堂觀察記錄：</b><textarea data-tc="obs" placeholder="例如：能主動與組員討論變數……">${escA(s.tc.obs||'')}</textarea>
+        <b>給學生的評語：</b><textarea data-tc="comment" placeholder="例如：結論能引用數據，做得很好！">${escA(s.tc.comment||'')}</textarea>
+        <p id="tcSaved" class="ok" style="min-height:1.2em;margin:4px 0"></p>
+        <button class="btn bT" id="dOpen">✏️ 以此學生身份代為記錄</button>
+      </div></div>`;
+  box.querySelectorAll('[data-tc]').forEach(el=>el.oninput=()=>{s.tc[el.dataset.tc]=el.value;s.tc.at=Date.now();persist();$('tcSaved').textContent='✔ 已自動儲存';renderDash();});
   $('dClose').onclick=()=>box.style.display='none';
-  $('dPrint').onclick=()=>{const w=window.open('','_blank');w.document.write(`<html><head><meta charset="utf-8"><title>${s.id}</title><style>body{font-family:sans-serif;padding:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px}h4{color:#6b46c1;margin:10px 0 4px}</style></head><body>${$('dRep').innerHTML}<h4>教師評分</h4>${['P','D','A','R'].map(k=>k+'：'+(s.tc[k]?s.tc[k]+' '+lvl[s.tc[k]]:'—')).join('　')}<h4>教師評語</h4>${esc(s.tc.comment)||'—'}</body></html>`);w.document.close();w.print();};
-  box.querySelector('[data-open2]').onclick=()=>{view='P';openStudent(id);};
+  $('dPrint').onclick=()=>{const w=window.open('','_blank');if(!w){alert('請允許彈出視窗。');return;}w.document.write(`<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>${s.id}</title><style>body{font-family:sans-serif;padding:20px}table{border-collapse:collapse;width:100%}th,td{border:1px solid #999;padding:4px}h4{color:#6b46c1;margin:10px 0 4px}</style></head><body>${$('dRep').innerHTML}<h4>教師評分</h4>${['P','D','A','R'].map(k=>k+'：'+(s.tc[k]?s.tc[k]+' '+lvl[s.tc[k]]:'—')).join('　')}<h4>教師評語</h4>${esc(s.tc.comment)||'—'}</body></html>`);w.document.close();setTimeout(()=>w.print(),300);};
+  $('dOpen').onclick=()=>{view='P';openStudent(id);};
   box.scrollIntoView({behavior:'smooth'});
 }
 ['fCls','fStatus'].forEach(i=>$(i).onchange=renderDash);$('fSearch').oninput=renderDash;$('tRefresh').onclick=renderDash;
 $('tAddShow').onclick=()=>{const b=$('tAddBox');b.style.display=b.style.display==='none'?'block':'none';};
-$('tAddGo').onclick=()=>{
-  let n=0,skip=0;
+$('tAddGo').onclick=()=>{let n=0,skip=0;
   $('tAddTxt').value.split(/\n/).forEach(line=>{const p=line.split(/[,，\t]/).map(x=>x.trim());if(p.length<2||!p[0]||!p[1]||isNaN(p[1]))return;
     const id=mkId(p[0],p[1]);if(DB.students[id]){if(p[2]&&!DB.students[id].name)DB.students[id].name=p[2];skip++;return;}
     DB.students[id]=newStudent(p[0],p[1],p[2]||'');n++;});
-  persist();$('tAddTxt').value='';alert(`已加入 ${n} 位學生`+(skip?`，${skip} 位已存在。`:'。'));renderDash();
-};
+  persist();$('tAddTxt').value='';alert(`已加入 ${n} 位學生`+(skip?`，${skip} 位已存在。`:'。'));renderDash();};
 $('tImport').onclick=()=>$('tFile').click();
-$('tFile').onchange=async e=>{
-  let added=0,updated=0,old=0,bad=0;
+$('tFile').onchange=async e=>{let added=0,updated=0,old=0,bad=0;
   for(const file of e.target.files){
-    try{const d=JSON.parse(await file.text());
-      const arr=d.type==='hailPDAR-student'?[d.student]:d.type==='hailPDAR-class'?Object.values(d.students):[];
+    try{const d=JSON.parse(await file.text());const arr=d.type==='hailPDAR-student'?[d.student]:d.type==='hailPDAR-class'?Object.values(d.students):[];
       if(!arr.length)bad++;
       arr.forEach(st=>{if(!st||!st.id||st.demo)return;const ex=DB.students[st.id];
         if(!ex){DB.students[st.id]=st;added++;}
         else if((st.updated||0)>=(ex.updated||0)||!ex.started){DB.students[st.id]={...st,tc:{...(st.tc||{}),...(ex.tc||{})}};updated++;}
         else old++;});
-    }catch(err){bad++;}
-  }
+    }catch(err){bad++;}}
   persist();e.target.value='';
-  alert(`匯入完成：新增 ${added} 人，更新 ${updated} 人`+(old?`，${old} 個檔案比現有紀錄舊（已略過）`:'')+(bad?`，${bad} 個檔案無法讀取`:'')+'。');renderDash();
-};
+  alert(`匯入完成：新增 ${added} 人，更新 ${updated} 人`+(old?`，${old} 個檔案比現有紀錄舊（已略過）`:'')+(bad?`，${bad} 個檔案無法讀取`:'')+'。');renderDash();};
 $('tJSON').onclick=()=>{const st={};realStudents().forEach(s=>st[s.id]=s);
-  download(`冰雹探究_全班備份_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({type:'hailPDAR-class',version:1,students:st}),'application/json');};
+  shareFile(`冰雹探究_全班備份_${new Date().toISOString().slice(0,10)}.json`,JSON.stringify({type:'hailPDAR-class',version:2,students:st}),'application/json');};
 $('tCSV').onclick=()=>{
   const cell=v=>'"'+String(v??'').replace(/"/g,'""').replace(/\r?\n/g,' ')+'"';
-  const head=['班別','學號','姓名','目前階段','P完成','D完成','A完成','R完成','探究問題','改變的因素','觀察的結果','預測','預測原因','預測符合結果','試驗完成','試驗數據','結論','證據','科學解釋','限制','改善','生活應用','新問題','測驗分數','自評平均','教師評分P','教師評分D','教師評分A','教師評分R','課堂觀察','教師評語','最後更新'];
-  const rows=realStudents().sort((a,b)=>a.cls.localeCompare(b.cls)||a.no-b.no).map(s=>{const f=s.f,tr=trend(s.dv,s),tc=s.tc||{};
-    const data=s.iv?s.trials.filter(Boolean).map(r=>`${fmtV(s.iv,r.v)}:雨${r.c.rain}/霰${r.c.graupel}/冰雹${r.c.hail}/最大${r.max}mm`).join('; '):'';
-    const cs=curStage(s);
+  const head=['班別','學號','姓名','目前階段','P完成','D完成','A完成','R完成','探究問題','改變的因素','觀察的結果','預測','預測原因','預測符合結果','試驗完成','試驗數據','發現的規律','結論','證據','科學解釋','限制','改善','生活應用','新問題','測驗分數','自評平均','教師評分P','教師評分D','教師評分A','教師評分R','課堂觀察','教師評語','最後更新'];
+  const rows=realStudents().sort((a,b)=>a.cls.localeCompare(b.cls)||a.no-b.no).map(s=>{const f=s.f,tr=trend(s.dv,s),tc=s.tc||{},cs=curStage(s);
+    const data=s.iv?s.trials.filter(Boolean).map(r=>`${fmtV(s.iv,r.v)}:雨${r.c.rain}/霰${r.c.graupel}/冰雹${r.c.hail}/最大${r.max}mm/${r.lay||0}層`).join('; '):'';
     return [s.cls,s.no,s.name,{ns:'未開始',done:'已完成'}[cs]||cs,...['P','D','A','R'].map(x=>stageDoneOf(x,s)?'✔':''),f.question,s.iv?IV[s.iv].name:'',DV[s.dv]||'',dirTxt[f.predDir]||'',f.predWhy,
-      tr&&f.predDir?(tr.dir===f.predDir?'是':'否'):'',s.iv?doneTrials(s)+'/'+plannedN(s):'',data,f.claim,f.evidence,f.reason,
+      tr&&f.predDir?(tr.dir===f.predDir?'是':'否'):'',s.iv?doneTrials(s)+'/'+plannedN(s):'',data,(f.patterns||[]).join('；'),f.claim,f.evidence,f.reason,
       [f.lim1&&'更多因素',f.lim2&&'隨機性',f.lim3&&'數字簡化',f.limit].filter(Boolean).join('；'),f.improve,f.apply,f.newQ,
       quizAnswered(s)?quizScore(s)+'/'+Q.length:'',selfAvg(s),tc.P,tc.D,tc.A,tc.R,tc.obs,tc.comment,s.started?new Date(s.updated).toLocaleString('zh-HK'):''].map(cell).join(',');});
-  download(`冰雹探究_成績表_${new Date().toISOString().slice(0,10)}.csv`,'\ufeff'+[head.map(cell).join(','),...rows].join('\r\n'),'text/csv');
-};
+  shareFile(`冰雹探究_成績表_${new Date().toISOString().slice(0,10)}.csv`,'\ufeff'+[head.map(cell).join(','),...rows].join('\r\n'),'text/csv');};
 $('tPin').onclick=()=>{const a=prompt('請輸入新的教師密碼（最少 4 個字元）：');if(a===null)return;if(a.length<4){alert('密碼太短。');return;}
   if(prompt('請再輸入一次：')!==a){alert('兩次輸入不相同。');return;}DB.pin=a;persist();alert('已更改教師密碼。');};
-$('tWipe').onclick=()=>{if(!confirm('確定刪除所有學生紀錄？建議先「備份全班數據」。'))return;if(prompt('請輸入「刪除」確認：')!=='刪除')return;
-  Object.keys(DB.students).forEach(k=>{if(!DB.students[k].demo)delete DB.students[k];});
-  if(S&&!S.demo){if(!DB.students['T-DEMO'])DB.students['T-DEMO']=newStudent('T','0','教師示範',{id:'T-DEMO',demo:true});persist();openStudent('T-DEMO');}
+$('tWipe').onclick=()=>{if(!confirm('確定刪除所有學生紀錄？建議先「備份全班」。'))return;if(prompt('請輸入「刪除」確認：')!=='刪除')return;
+  Object.keys(DB.students).forEach(k=>{if(!DB.students[k].demo){delete DB.students[k];delete UNDO[k];}});persistUndo();
+  if(S&&!S.demo){ensureDemo();openStudent('T-DEMO',true);}
   persist();$('tDetail').style.display='none';go('T');};
 
 /* ================= 整體更新 ================= */
@@ -948,25 +1116,24 @@ function refreshAll(){
   document.querySelectorAll('.thIV,.ivName').forEach(e=>e.textContent=ivN);
   $('dQ').textContent=S.f.question||'—';
   if(S.dv&&!$('patDV').dataset.touched)$('patDV').value=S.dv;
-  planCheck();renderTrials();renderData();predCompare();
-  document.querySelectorAll('.stepper button[data-s]').forEach(b=>{const s=b.dataset.s;
+  planCheck();renderTrials();renderData();predCompare();renderPatterns();
+  document.querySelectorAll('.sbtn').forEach(b=>{const s=b.dataset.s;
     b.classList.toggle('active',view===s);b.classList.toggle('locked',!unlocked(s));b.classList.toggle('done',s!=='T'&&stageDoneOf(s));});
-  $('toD').disabled=!unlocked('D');$('toA').disabled=!unlocked('A');$('toR').disabled=!unlocked('R');
-  if(view==='A')drawChart();
+  refreshSteps();updUndoBtn();
 }
 
 /* ================= 主迴圈與啟動 ================= */
 let last=performance.now(),frame=0;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
-  if(S&&view==='D'){
+  if(S&&view==='D'&&stepsOf('D')[0].classList.contains('open')&&!document.hidden){
     if(!paused){const n=+$('speed').value;for(let k=0;k<n;k++){step(dt);if(!trial&&k>0&&!$('free').checked)break;}}
     draw();if(++frame%8===0)updCounts();
   }
   requestAnimationFrame(loop);
 }
-readCtrl();drawCut();
-if(DB.current&&DB.students[DB.current]){$('login').style.display='none';openStudent(DB.current);if(teacher)applyTeacher();}
+readCtrl();drawCut();updSaveState();
+if(DB.current&&DB.students[DB.current]){openStudent(DB.current);}
 else{teacher=false;sessionStorage.removeItem('hailT');applyTeacher();showLogin();}
 requestAnimationFrame(loop);
 </script>
