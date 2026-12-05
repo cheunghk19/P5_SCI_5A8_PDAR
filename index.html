@@ -39,7 +39,10 @@ aside{background:var(--side);color:#fff;display:flex;flex-direction:column;gap:8
 .side-foot button:disabled{opacity:.35}
 #saveState{grid-column:1/-1;font-size:.78rem;color:#9ae6b4;text-align:center}
 #saveState.err{color:#feb2b2;font-weight:bold}
-@media (max-width:1000px){
+@media (max-width:1160px){
+  #app{grid-template-columns:202px 1fr}
+}
+@media (max-width:960px){
   #app{grid-template-columns:66px 1fr}
   aside{padding:8px 6px;padding-left:max(6px,env(safe-area-inset-left));align-items:center}
   aside .txt,#stageInfo,#subnav,.who,.brand span:not(.ico){display:none!important}
@@ -52,7 +55,7 @@ aside{background:var(--side);color:#fff;display:flex;flex-direction:column;gap:8
 }
 /* ---------- 主內容 ---------- */
 main{overflow-y:auto;-webkit-overflow-scrolling:touch;padding:12px 16px 40px;padding-right:max(16px,env(safe-area-inset-right));scroll-padding-top:8px}
-.wrap{max-width:1100px;margin:0 auto}
+.wrap{max-width:1180px;margin:0 auto}
 .stagehead{display:none;align-items:center;gap:8px;font-size:.92rem;color:#4a5568;margin-bottom:8px}
 .stagehead b{color:#fff;border-radius:8px;padding:0 8px}
 #asBanner{display:none;background:#fefcbf;color:#744210;border-radius:10px;padding:6px 10px;font-weight:bold;font-size:.9rem;margin-bottom:8px}
@@ -107,25 +110,80 @@ th,td{border:1px solid var(--line);padding:6px 7px;text-align:center}
 th{background:#edf2f7}
 td input[type=text]{width:100%;border-width:1px;padding:6px;min-height:40px}
 .tscroll{overflow-x:auto;-webkit-overflow-scrolling:touch}
-/* 模擬 */
-.sim{display:grid;grid-template-columns:1fr 280px;gap:12px}
-.console{display:flex;flex-direction:column;gap:10px}
-.panel{background:#f7fafc;border:1px solid #e2e8f0;border-radius:12px;padding:10px 12px}
-@media(max-width:1000px){.sim{grid-template-columns:1fr}.console{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}}
-canvas#sky{width:100%;border-radius:12px;display:block;background:#87ceeb}
-.legend{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:.82rem;margin-top:4px;color:#4a5568}
-.ctrl{margin-bottom:6px}
-.ctrl label{display:flex;justify-content:space-between;font-weight:bold;font-size:.92rem}
-.ctrl.locked label::after{content:"🔒"}
-input[type=range]{width:100%;height:34px;accent-color:var(--D)}
-input[type=range]::-webkit-slider-thumb{width:28px;height:28px}
-.val{color:var(--P)}
-.counts{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:6px 0}
-.counts div{background:#e6f7ff;border-radius:8px;padding:2px 6px;text-align:center;font-weight:bold;font-size:.85rem}
-.counts span{display:block;font-size:1.25rem;color:var(--P)}
-.bar{height:12px;background:#e2e8f0;border-radius:6px;overflow:hidden}
-.bar div{height:100%;width:0;background:var(--D);transition:width .2s}
-.trow{display:flex;justify-content:space-between;align-items:center;gap:6px;margin:3px 0;font-size:.92rem}
+/* 模擬（2×2 等高對齊 Bento 佈局） */
+.sim{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:auto auto;gap:10px 12px;align-items:stretch}
+.panel{background:#f8fafc;border:1px solid #dbe4f0;border-radius:12px;padding:10px 12px;box-shadow:0 1px 3px rgba(15,23,42,.03)}
+.phead{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-bottom:5px;line-height:1.25}
+.phead b{font-size:.94rem;color:#1e293b;white-space:nowrap;flex-shrink:0}
+.sim-stage{display:flex;flex-direction:column;padding:8px 10px;background:#0f172a;border-color:#1e293b;color:#e2e8f0}
+.sky-wrap{position:relative;flex:1 1 auto;min-height:340px;width:100%;border-radius:9px;overflow:hidden;background:#0f172a}
+canvas#sky{position:absolute;inset:0;width:100%;height:100%;display:block}
+.legend{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:4px 10px;font-size:.79rem;padding-top:7px;margin-top:auto;color:#cbd5e1}
+.legend span{display:inline-flex;align-items:center;gap:4px;white-space:nowrap}
+.lg-dot{width:9px;height:9px;border-radius:50%;display:inline-block}
+.lg-dot.drop{background:radial-gradient(circle at 35% 35%,#93c5fd,#2563eb)}
+.lg-dot.graupel{background:radial-gradient(circle at 35% 35%,#fff,#cbd5e1)}
+.lg-dot.hail{background:radial-gradient(circle at 30% 30%,#fff,#93c5fd 65%,#3b82f6);box-shadow:0 0 0 1px #bae6fd}
+.lg-up{display:inline-block;width:14px;height:9px;background:linear-gradient(90deg,#fbbf24,#67e8f9);clip-path:polygon(0 65%,65% 65%,65% 100%,100% 50%,65% 0,65% 35%,0 35%)}
+.lg-zero{color:#fca5a5;font-weight:bold}
+.sim-side-top{display:flex;flex-direction:column;gap:10px;min-height:100%}
+.p-console{display:flex;flex-direction:column;gap:5px}
+.status-pill{font-size:.74rem;font-weight:bold;padding:2px 8px;border-radius:999px;background:#e2e8f0;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:168px}
+.status-pill.run{background:#dcfce7;color:#166534}
+.trial-list{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+.trial-list .iv-summary{grid-column:1/-1}
+.trow{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 6px;border-radius:8px;background:#fff;border:1px solid #e2e8f0;font-size:.82rem;min-height:34px}
+.trow span{white-space:nowrap}
+.trow.running{border-color:#38a169;background:#f0fff4}
+.trow .btn.sm{min-height:26px;padding:2px 7px;font-size:.78rem;margin:0;flex:none}
+.iv-summary{font-size:.76rem;color:#64748b;line-height:1.35;margin-top:1px}
+.bar{height:8px;background:#e2e8f0;border-radius:999px;overflow:hidden}
+.bar div{height:100%;width:0;background:linear-gradient(90deg,#2f855a,#48bb78);transition:width .08s linear}
+.sim-toolbar{display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:2px}
+.spd-wrap{display:inline-flex;align-items:center;gap:5px;font-size:.86rem;font-weight:bold;color:#334155}
+.spd-wrap select{min-height:34px;padding:3px 8px;font-size:.88rem;border-radius:8px;border-width:1.5px;font-weight:bold;color:var(--P)}
+.sim-toolbar #bPause{min-height:34px;padding:4px 11px;margin:0;font-size:.84rem}
+.p-cond{flex:1 1 auto;display:flex;flex-direction:column;justify-content:space-between;gap:4px;transition:background .2s,border-color .2s}
+.p-cond.free-on{background:#fffbeb;border-color:#f6ad55}
+.lock-hint{font-size:.75rem;color:#64748b;background:#edf2f7;padding:1px 7px;border-radius:999px}
+.ctrl-group{display:flex;flex-direction:column;gap:4px}
+.ctrl{margin:0;padding:3px 6px;border-radius:8px;background:rgba(255,255,255,.7)}
+.ctrl label{display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:.86rem;line-height:1.25}
+.ctrl .val{color:var(--P);font-size:.84rem}
+.ctrl.locked{opacity:.72}
+.ctrl.locked .val::after{content:" 🔒";font-size:.76rem}
+input[type=range]{width:100%;height:24px;margin:1px 0 0;accent-color:var(--D);display:block}
+input[type=range]::-webkit-slider-thumb{width:22px;height:22px}
+.free-toggle{font-size:.86rem;font-weight:bold;display:flex;align-items:center;gap:4px;padding:5px 8px;margin-top:2px;border-radius:8px;background:#edf2f7;color:#334155;cursor:pointer}
+.free-toggle input{width:18px;height:18px;margin:0}
+.p-cond.free-on .free-toggle{background:#feebc8;color:#9c4221}
+.sim-bottom-left{display:grid;grid-template-columns:1fr 1.08fr;gap:10px;align-items:stretch}
+.p-obs,.p-cut,.p-counts{display:flex;flex-direction:column;justify-content:space-between;height:100%}
+.obs-body{font-size:.83rem;color:#334155;line-height:1.42;flex:1;display:flex;flex-direction:column;justify-content:center;gap:4px}
+.obs-item{background:#fff;border-left:3px solid var(--P);padding:4px 7px;border-radius:6px;border-top:1px solid #edf2f7;border-right:1px solid #edf2f7;border-bottom:1px solid #edf2f7}
+.cut-tag{font-size:.72rem;color:#475569;background:#e2e8f0;padding:1px 7px;border-radius:999px;white-space:nowrap}
+.cut-body{display:flex;gap:9px;align-items:center;flex:1}
+canvas#cut{width:86px;height:86px;background:radial-gradient(circle at 35% 30%,#334155,#0f172a);border-radius:12px;flex:none;box-shadow:inset 0 1px 4px rgba(0,0,0,.45)}
+.cut-info{font-size:.8rem;line-height:1.38;color:#334155}
+.counts{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:0;flex:1}
+.cnt-card{background:#fff;border:1px solid #e2e8f0;border-radius:9px;padding:3px 5px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;font-weight:bold;font-size:.78rem;color:#475569}
+.cnt-card em{font-style:normal;line-height:1.15}
+.cnt-card span{display:block;font-size:1.15rem;line-height:1.2;color:var(--P)}
+.cnt-card.hail{background:#f5f3ff;border-color:#ddd6fe}.cnt-card.hail span{color:#6d28d9}
+.cnt-card.rain{background:#eff6ff;border-color:#bfdbfe}
+.hail-meta{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin-top:5px;padding-top:5px;border-top:1px dashed #cbd5e1;font-size:.8rem}
+.hail-meta div{display:flex;justify-content:space-between;align-items:center;background:#fff;padding:3px 7px;border-radius:7px;border:1px solid #e2e8f0}
+.hail-meta b{color:#1e293b}
+@media(max-width:960px){
+  .sim{grid-template-columns:1fr}
+  .sky-wrap{min-height:370px}
+  .sim-side-top{display:grid;grid-template-columns:1fr 1fr;align-items:stretch}
+  .counts{grid-template-columns:repeat(4,1fr)}
+}
+@media(max-width:680px){
+  .sim-side-top,.sim-bottom-left{grid-template-columns:1fr}
+  .counts{grid-template-columns:1fr 1fr}
+}
 tr.cur{background:#f0fff4}
 .steps{display:flex;flex-wrap:wrap;gap:10px;counter-reset:s;margin-top:10px}
 .cstep{flex:1 1 160px;background:#e6f7ff;border-radius:12px;padding:10px 12px;position:relative;font-size:.95rem}
@@ -292,30 +350,72 @@ details summary{cursor:pointer;font-weight:bold;min-height:36px;display:list-ite
   <div class="step"><button class="sh"><span class="num">D1</span><span class="ttl">進行試驗</span><span class="sum"></span><span class="stt"></span><span class="arr">▶</span></button><div class="sb">
     <div style="font-size:.92rem;margin-bottom:6px"><b>🔎 探究問題：</b><span id="dQ"></span></div>
     <div class="sim">
-      <div>
-        <canvas id="sky" width="820" height="540"></canvas>
-        <div class="legend"><span>🔵 水滴</span><span>⚪ 霰（&lt;5 毫米）</span><span>🧊 冰雹（≥5 毫米）</span><span>❄️ 雪花</span><span>⬆️ 上升氣流</span><span style="color:#e53e3e">- - 0°C 線</span></div>
-        <div class="grid2" style="margin-top:8px">
-          <div class="panel"><b>🔍 觀察提示</b><div id="explain" style="font-size:.9rem"></div></div>
-          <div class="panel"><b>🔪 冰雹切面</b><div style="display:flex;gap:10px;align-items:center"><canvas id="cut" width="160" height="160" style="width:96px;height:96px;background:#2d3748;border-radius:10px;flex:none"></canvas><div id="cutText" style="font-size:.85rem"></div></div></div>
+      <div class="panel sim-stage">
+        <div class="sky-wrap" id="skyWrap"><canvas id="sky" width="800" height="460"></canvas></div>
+        <div class="legend">
+          <span><i class="lg-dot drop"></i>水滴／過冷水滴</span>
+          <span><i class="lg-dot graupel"></i>霰（&lt;5 毫米）</span>
+          <span><i class="lg-dot hail"></i>冰雹（≥5 毫米）</span>
+          <span>❄️ 雪晶</span>
+          <span><i class="lg-up"></i>對流上升氣流</span>
+          <span class="lg-zero">- - 0°C 結冰線</span>
         </div>
       </div>
-      <div class="console">
-        <div class="panel"><b>🧪 試驗控制台</b>
-          <div id="trialList"></div>
-          <div style="margin:6px 0;font-size:.88rem">⏱️ <span id="tStatus">—</span><div class="bar"><div id="tBar"></div></div></div>
-          <div style="display:flex;gap:6px;align-items:center;font-size:.9rem">速度 <select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="3" selected>3×</option><option value="5">5×</option></select>
-          <button class="btn bG sm" id="bPause">⏸ 暫停</button></div>
+      <div class="sim-side-top">
+        <div class="panel p-console">
+          <div class="phead"><b>🧪 試驗控制台</b><span class="status-pill" id="tStatus">待開始</span></div>
+          <div id="trialList" class="trial-list"></div>
+          <div class="bar"><div id="tBar"></div></div>
+          <div class="sim-toolbar">
+            <label class="spd-wrap">⚡ 速度
+              <select id="speed">
+                <option value="3">3×</option>
+                <option value="4">4×</option>
+                <option value="5" selected>5×</option>
+                <option value="6">6×</option>
+                <option value="7">7×</option>
+                <option value="8">8×</option>
+                <option value="9">9×</option>
+                <option value="10">10×</option>
+              </select>
+            </label>
+            <button class="btn bG sm" id="bPause">⏸ 暫停</button>
+          </div>
         </div>
-        <div class="panel"><b>🎛️ 條件</b> <small style="color:#718096">🔒＝按計劃鎖定</small>
-          <div class="ctrl" id="cT"><label>🌡️ 地面氣溫 <span class="val" id="vT"></span></label><input type="range" id="sT" min="-10" max="40" value="28"></div>
-          <div class="ctrl" id="cU"><label>🌬️ 上升氣流 <span class="val" id="vU"></span></label><input type="range" id="sU" min="0" max="10" value="8"></div>
-          <div class="ctrl" id="cW"><label>💧 水氣 <span class="val" id="vW"></span></label><input type="range" id="sW" min="10" max="100" value="80"></div>
-          <label style="font-size:.9rem;display:flex;align-items:center"><input type="checkbox" id="free">🔓 自由探索（不記錄）</label>
+        <div class="panel p-cond" id="condPanel">
+          <div class="phead"><b>🎛️ 條件</b><span class="lock-hint">🔒＝按計劃鎖定</span></div>
+          <div class="ctrl-group">
+            <div class="ctrl" id="cT"><label><span>🌡️ 地面氣溫</span><span class="val" id="vT"></span></label><input type="range" id="sT" min="-10" max="40" value="28"></div>
+            <div class="ctrl" id="cU"><label><span>🌬️ 上升氣流</span><span class="val" id="vU"></span></label><input type="range" id="sU" min="0" max="10" value="8"></div>
+            <div class="ctrl" id="cW"><label><span>💧 水氣</span><span class="val" id="vW"></span></label><input type="range" id="sW" min="10" max="100" value="80"></div>
+          </div>
+          <label class="free-toggle"><input type="checkbox" id="free"><span>🔓 自由探索（不記錄）</span></label>
         </div>
-        <div class="panel"><b>📊 落地數量</b>
-          <div class="counts"><div>🌧️ 雨<span id="cRain">0</span></div><div>⚪ 霰<span id="cGraupel">0</span></div><div>🧊 冰雹<span id="cHail">0</span></div><div>❄️ 雪<span id="cSnow">0</span></div></div>
-          <div style="font-size:.88rem">🧊 最大：<b id="maxHail">—</b>　🧅 冰層：<b id="maxLay">—</b></div>
+      </div>
+      <div class="sim-bottom-left">
+        <div class="panel p-obs">
+          <div class="phead"><b>🔍 觀察提示</b></div>
+          <div id="explain" class="obs-body"></div>
+        </div>
+        <div class="panel p-cut">
+          <div class="phead"><b>🔪 冰雹切面</b><span class="cut-tag">3D 立體剖面</span></div>
+          <div class="cut-body">
+            <canvas id="cut" width="200" height="200"></canvas>
+            <div id="cutText" class="cut-info"></div>
+          </div>
+        </div>
+      </div>
+      <div class="panel p-counts">
+        <div class="phead"><b>📊 落地數量</b></div>
+        <div class="counts">
+          <div class="cnt-card rain"><em>🌧️ 雨</em><span id="cRain">0</span></div>
+          <div class="cnt-card graupel"><em>⚪ 霰</em><span id="cGraupel">0</span></div>
+          <div class="cnt-card hail"><em>🧊 冰雹</em><span id="cHail">0</span></div>
+          <div class="cnt-card snow"><em>❄️ 雪</em><span id="cSnow">0</span></div>
+        </div>
+        <div class="hail-meta">
+          <div><span>🧊 最大</span><b id="maxHail">—</b></div>
+          <div><span>🧅 冰層</span><b id="maxLay">—</b></div>
         </div>
       </div>
     </div>
@@ -602,7 +702,7 @@ function openStep(s,i,scroll,quiet){
   if(S){S.ui[s]=i;S.ui.seen[s+i]=true;if(!quiet)save();}
   if(s==='A'&&i===0)drawChart();
   if(s==='R'&&i===0)$('report').innerHTML=reportHTML(S);
-  if(s==='D'&&i===0)lockSliders();
+  if(s==='D'&&i===0){lockSliders();requestAnimationFrame(syncSkySize);}
   refreshSteps();
   if(scroll)setTimeout(()=>steps[i].scrollIntoView({behavior:'smooth',block:'start'}),30);
 }
@@ -688,7 +788,7 @@ function openStudent(id,noNav){
   $('iv').value=S.iv;$('dv').value=S.dv;$('patDV').value=S.dv||'hail';$('patDV').dataset.touched='';$('patFb').innerHTML='';$('patDir').value='';
   buildCtrlSet();fillVals();buildSelf();buildQuiz();
   if(S.iv&&S.vals[0]!==''){const p=trialParams(0);setSliders(p.T,p.U,p.W);}else readCtrl();
-  $('free').checked=false;lockSliders();$('tStatus').textContent='—';$('tBar').style.width='0';
+  $('free').checked=false;lockSliders();$('tStatus').textContent='待開始';$('tStatus').className='status-pill';$('tBar').style.width='0';
   ['P','D','A','R'].forEach(s=>openStep(s,S.ui[s]||0,false,true));
   applyTeacher();
   if(!noNav)go(teacher&&view==='T'?'T':(unlocked(S.stage)?S.stage:'P'),true);
@@ -772,10 +872,32 @@ function planCheck(){
   $('planCheck').innerHTML=items.map(([ok,t])=>`<li class="${ok?'ok':'no'}">${ok?'✔':'✘'} ${t}</li>`).join('');
 }
 
-/* ================= 模擬引擎 ================= */
+/* ================= 模擬引擎（氣象級廣域對流＋2.5D 立體積雨雲） ================= */
 const cv=$('sky'),ctx=cv.getContext('2d');
-const W=cv.width,H=cv.height,GROUND=H-34,TOPKM=12,BASE=1.5,CTOP=10,SPEED=2.2,CX0=150,CX1=760,TRIAL_DUR=45;
-const yOf=h=>GROUND-(h/TOPKM)*(GROUND-14);
+let W=800,H=460;
+const RULER_W=54,TOPKM=12,BASE=1.4,SPEED=2.2,TRIAL_DUR=45;
+const gBack=()=>H-38,gFront=()=>H-8,gMid=()=>H-23;
+const yOf=h=>gMid()-(h/TOPKM)*(gMid()-16);
+const xOf=rx=>RULER_W+10+rx*(W-RULER_W-20);
+const cTopOf=()=>U===0?5.8:Math.min(11.4,7.8+U*.36);
+function syncSkySize(){
+  const wrap=$('skyWrap');if(!wrap)return;
+  const r=wrap.getBoundingClientRect();if(r.width<120||r.height<120)return;
+  const nw=Math.round(r.width),nh=Math.round(r.height),dpr=Math.min(window.devicePixelRatio||1,2);
+  if(cv.width!==Math.round(nw*dpr)||cv.height!==Math.round(nh*dpr)){
+    W=nw;H=nh;cv.width=Math.round(nw*dpr);cv.height=Math.round(nh*dpr);ctx.setTransform(dpr,0,0,dpr,0,0);
+  }
+}
+if(window.ResizeObserver)new ResizeObserver(syncSkySize).observe($('skyWrap'));
+window.addEventListener('resize',syncSkySize);
+
+/* 預先產生 2.5D 積雨雲團塊與前景薄霧團（密集交疊花椰菜狀雲塔＋雲砧＋平坦雲底） */
+const CLOUD_PUFFS=Array.from({length:64},(_,i)=>{
+  const hf=i<12?((i%4)*.035):i>=50?(.84+((i-50)%5)*.035):(((i*37)%100)/100);
+  const u=i<12?(.12+(i/11)*.76):i>=50?(.04+((i-50)/13)*.92):(((i*61)%100)/100);
+  return {u,hf,rad:34+(i%5)*9,ph:i*1.3,fg:i%5===0};
+});
+
 let groundT=28,U=8,hum=80,paused=false,parts=[],landed=[],t=0;
 let counts={rain:0,snow:0,graupel:0,hail:0},maxHail=0,maxLay=0,lastHail=null,trial=null;
 const sT=$('sT'),sU=$('sU'),sW=$('sW');
@@ -787,100 +909,375 @@ function readCtrl(){
   $('vW').textContent=hum+'%';explain();
 }
 [sT,sU,sW].forEach(s=>s.oninput=readCtrl);
-function lockSliders(){const free=$('free').checked&&!trial;[[sT,'cT'],[sU,'cU'],[sW,'cW']].forEach(([s,c])=>{s.disabled=!free;$(c).classList.toggle('locked',!free);});}
+function lockSliders(){
+  const free=$('free').checked&&!trial;
+  $('condPanel').classList.toggle('free-on',free);
+  [[sT,'cT'],[sU,'cU'],[sW,'cW']].forEach(([s,c])=>{s.disabled=!free;$(c).classList.toggle('locked',!free);});
+}
 $('free').onchange=()=>{if($('free').checked)trial=null;lockSliders();renderTrials();};
 $('bPause').onclick=e=>{paused=!paused;e.target.textContent=paused?'▶️ 繼續':'⏸ 暫停';};
 function resetSim(){parts=[];landed=[];counts={rain:0,snow:0,graupel:0,hail:0};maxHail=0;maxLay=0;lastHail=null;updCounts();drawCut();}
 const tempAt=h=>groundT-6.5*h;
 const freezeH=()=>groundT/6.5;
-function updraft(h,p){const lo=BASE*.6;if(h<lo||h>CTOP||p.x<CX0||p.x>CX1)return 0;
-  return .08*U*Math.sin(Math.PI*(h-lo)/(CTOP-lo))*(.7+.5*Math.sin(t*.9+p.phase));}
-function spawn(){parts.push({x:CX0+40+Math.random()*(CX1-CX0-80),h:BASE+Math.random()*(CTOP-BASE)*.5,type:'drop',size:.3,layers:0,melt:0,phase:Math.random()*6.3,rot:Math.random()*6,vy:0});}
+
+/* 廣域多泡對流氣流場：低層暖濕輻合 → 雲內多熱泡上升 → 雲頂雲砧輻散 ＋ 邊緣補償下沉 */
+function updraftField(rx,h,phase){
+  const ct=cTopOf(),lo=.45;
+  if(U<=0||h<lo||h>ct+.25)return {vx:0,vy:0};
+  const u=(rx-.51)/.41,absU=Math.abs(u);
+  if(absU>=1.06){
+    const sub=absU<1.22?-.018*U*Math.sin(Math.PI*Math.min(1,(h-lo)/(ct-lo))):0;
+    return {vx:-Math.sign(u)*.01*(h<2.4?1:-.4),vy:sub};
+  }
+  const broad=Math.pow(Math.max(0,1-Math.pow(absU,3.4)),.5);
+  const plume=.76+.28*Math.sin(rx*Math.PI*5+Math.sin(t*.6)*1.3)+.16*Math.cos(rx*Math.PI*8-t*.8+phase*.5);
+  const hz=Math.max(0,Math.min(1,(h-lo)/(ct-lo)));
+  const vert=Math.sin(Math.PI*Math.pow(hz,.84));
+  const pulse=Math.max(.04,.55+.70*Math.sin(t*2.35+phase));
+  const vy=.106*U*broad*plume*vert*pulse;
+  let vx=0;
+  if(hz<.25)vx=-u*.026*(.6+U*.1)*(1-hz/.25);
+  else if(hz>.70)vx=u*.034*(.6+U*.12)*((hz-.70)/.30);
+  else vx=.024*Math.sin(t*1.5+phase+h*.7)-u*.012*Math.cos(t*.7+phase);
+  return {vx,vy};
+}
+function spawn(){
+  const ct=cTopOf();
+  parts.push({rx:.13+Math.random()*.76,h:BASE+Math.random()*(ct-BASE)*.44,z:Math.random(),
+    type:'drop',size:.35,layers:0,rings:[],melt:0,phase:Math.random()*6.28,rot:Math.random()*6.28,vy:0,vx:0});
+}
 function step(dt){
-  t+=dt;const sdt=dt*SPEED;
-  if(parts.length<150&&Math.random()<hum/100*.6)spawn();
-  const rimeP=Math.max(0,Math.min(1,(U-3)/4));
+  t+=dt;const sdt=dt*SPEED,ct=cTopOf();
+  if(parts.length<145&&Math.random()<(hum/100)*.38)spawn();
+  const rimeP=Math.max(0,Math.min(1,(U-3)/2.6));
   for(const p of parts){
-    const T=tempAt(p.h),inCloud=p.h>=BASE&&p.h<=CTOP;let fall;
+    const T=tempAt(p.h),inCloud=p.h>=BASE&&p.h<=ct&&p.rx>=.09&&p.rx<=.93;
+    const f=updraftField(p.rx,p.h,p.phase);let fall;
     if(p.type==='drop'){
-      if(inCloud)p.size=Math.min(p.size+sdt*.05*hum/50,2.5);
-      if(T<-5&&inCloud&&Math.random()<sdt*.8){p.type=Math.random()<rimeP?'graupel':'snow';p.melt=0;p.size=Math.max(p.size,.8);}
-      fall=.05+.12*p.size;
+      const warmCoal=T>5?1+Math.min(1.1,(T-5)/22):1;
+      if(inCloud)p.size=Math.min(p.size+sdt*.055*(hum/55)*warmCoal,3.8);
+      const freezeProb=T<-32?2.5:(T<-4?.75*Math.min(1.5,(-T-3)/12):0);
+      if(inCloud&&freezeProb>0&&Math.random()<sdt*freezeProb){
+        p.type=Math.random()<rimeP?'graupel':'snow';p.melt=0;p.size=Math.max(p.size,.9);
+        if(p.type==='graupel')p.rings=['white'];
+      }
+      fall=.055+.135*p.size;
     }else{
-      if(inCloud&&T<0){p.size+=sdt*(p.type==='snow'?.25*hum/70:.35*hum/70*(.5+U/10));if(p.type==='snow')p.size=Math.min(p.size,6);}
-      if(T>0){p.melt+=sdt*T*(p.type==='snow'?.25:.06)/Math.max(1,p.size);
-        if(p.melt>=1){p.type='drop';p.size=Math.min(2.5,p.size*.5+.5);p.melt=0;p.layers=0;}}
-      fall=p.type==='snow'?Math.min(.08+.03*p.size,.25):.1+.05*p.size;
+      if(inCloud&&T<0){
+        p.melt=Math.max(0,p.melt-sdt*.4);
+        if(p.type==='snow')p.size=Math.min(5.5,p.size+sdt*.24*(hum/70));
+        else{
+          const hgz=T>-30?(.58+.42*Math.sin(Math.PI*Math.min(1,-T/28))):.25;
+          p.size+=sdt*.41*Math.pow(hum/75,1.25)*(.38+U/8.8)*hgz;
+        }
+      }
+      if(T>0){
+        const meltRate=p.type==='snow'?.26:(.048/Math.pow(Math.max(1,p.size),1.05));
+        p.melt+=sdt*T*meltRate;
+        if(p.type!=='snow')p.size=Math.max(.8,p.size-sdt*T*.0075);
+        if(p.melt>=1){p.type='drop';p.size=Math.min(3.4,p.size*.45+.75);p.melt=0;p.layers=0;p.rings=[];}
+        else if(p.type==='hail'&&p.size<5)p.type='graupel';
+      }
+      fall=p.type==='snow'?Math.min(.08+.03*p.size,.25):(.095+.068*Math.sqrt(p.size)+.034*p.size);
     }
-    const v=updraft(p.h,p)-fall;
-    if((p.type==='graupel'||p.type==='hail')&&inCloud){if(p.vy<0&&v>0)p.layers++;if(p.size>=5)p.type='hail';}
-    p.vy=v;p.h+=v*sdt;if(p.h>CTOP+.3)p.h=CTOP+.3;
-    p.x+=Math.sin(t*1.5+p.phase)*(p.type==='snow'?.6:.2);p.rot+=dt*(p.type==='snow'?1:3);
+    const v=f.vy-fall;
+    if((p.type==='graupel'||p.type==='hail')&&inCloud&&T<0){
+      const zCold=T<-13?2:1;
+      if(p.vy<-.008&&v>.008){p.layers++;if(p.rings.length<10)p.rings.push(zCold===2?'white':'clear');p.lz=zCold;}
+      else if(p.lz&&p.lz!==zCold&&p.size>=4.2){p.lz=zCold;p.layers++;if(p.rings.length<10)p.rings.push(zCold===2?'white':'clear');}
+      else if(!p.lz)p.lz=zCold;
+      if(p.size>=5&&U>3)p.type='hail';
+    }
+    p.vy=v;p.vx=f.vx;p.h+=v*sdt;
+    if(p.h>ct+.25){p.h=ct+.25;p.vy=-.02;}
+    p.rx+=f.vx*sdt+Math.sin(t*1.4+p.phase)*(p.type==='snow'?.0012:.0004);
+    p.rx=Math.max(.04,Math.min(.96,p.rx));
+    p.rot+=dt*(p.type==='snow'?1.1:2.6);
     if(p.h<=0){
       counts[p.type==='drop'?'rain':p.type]++;
-      if(p.type==='hail'){lastHail={size:p.size,layers:p.layers+1};maxHail=Math.max(maxHail,p.size);maxLay=Math.max(maxLay,p.layers+1);drawCut();}
-      landed.push({x:p.x,type:p.type,size:p.size,life:3});p.dead=true;
+      if(p.type==='hail'){
+        const layN=Math.max(2,p.layers+1);
+        if(!lastHail||p.size>=lastHail.size-.5||layN>lastHail.layers)
+          lastHail={size:p.size,layers:layN,rings:p.rings.length?p.rings.slice():['white','clear']};
+        maxHail=Math.max(maxHail,p.size);maxLay=Math.max(maxLay,layN);drawCut();
+      }
+      const ml=p.type==='drop'?1.1:3.2;
+      landed.push({rx:p.rx,z:p.z,type:p.type,size:p.size,life:ml,maxLife:ml});p.dead=true;
     }
   }
   parts=parts.filter(p=>!p.dead);landed.forEach(l=>l.life-=dt);landed=landed.filter(l=>l.life>0);
   if(trial){trial.el+=dt;if(trial.el>=TRIAL_DUR)finishTrial();}
 }
-function drawSnow(x,y,r,rot,a){ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=1.4;
-  for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.moveTo(0,-r*.55);ctx.lineTo(r*.3,-r*.8);ctx.moveTo(0,-r*.55);ctx.lineTo(-r*.3,-r*.8);ctx.stroke();}ctx.restore();}
-function drawP(p,y){const x=p.x;
-  if(p.type==='drop'){ctx.fillStyle='#1e63d6';ctx.beginPath();ctx.arc(x,y,1.5+p.size,0,7);ctx.fill();}
-  else if(p.type==='snow')drawSnow(x,y,3+p.size*.9,p.rot,1-p.melt*.6);
-  else{const r=p.type==='hail'?2.5+p.size*.45:2+p.size*.5,m=p.melt;ctx.fillStyle=`rgb(${240-m*120},${245-m*80},255)`;
-    ctx.beginPath();ctx.arc(x,y,r,0,7);ctx.fill();
-    if(p.type==='hail'){ctx.strokeStyle='#7aa7d9';ctx.lineWidth=1;const n=Math.min(p.layers+1,5);
-      for(let i=1;i<=n;i++){ctx.beginPath();ctx.arc(x,y,r*i/(n+1),0,7);ctx.stroke();}}}}
-function banner(txt,col){ctx.fillStyle=col;ctx.fillRect(W-230,8,220,30);ctx.fillStyle='#fff';ctx.font='bold 16px sans-serif';ctx.fillText(txt,W-220,29);}
-function draw(){
-  const fH=freezeH(),g=ctx.createLinearGradient(0,0,0,GROUND);
-  g.addColorStop(0,'#1e1b4b');g.addColorStop(1,groundT>0?'#9fd3f5':'#cfd8e3');ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
-  const dk=Math.min(1,U/10*.6+hum/100*.4);
-  for(let i=0;i<46;i++){const cx=CX0+((i*97)%(CX1-CX0)),ch=BASE+((i*53)%85)/85*(CTOP-BASE);
-    const sh=Math.floor(235-dk*90-(1-(ch-BASE)/(CTOP-BASE))*40);ctx.fillStyle=`rgba(${sh},${sh},${sh+8},.33)`;
-    ctx.beginPath();ctx.arc(cx+Math.sin(t*.2+i)*4,yOf(ch),38+(i%5)*9,0,7);ctx.fill();}
-  if(U>0){ctx.strokeStyle=ctx.fillStyle='rgba(255,230,120,.75)';ctx.lineWidth=2;const n=Math.ceil(U/2);
-    for(let k=0;k<n;k++){const ax=W/2-((n-1)*35)/2+k*35;
-      for(let j=0;j<3;j++){const ph=((t*U*.12+j/3+k*.13)%1),ay=yOf(BASE*.6+ph*(CTOP-BASE*.6-1));
-        ctx.beginPath();ctx.moveTo(ax,ay+14);ctx.lineTo(ax,ay);ctx.stroke();ctx.beginPath();ctx.moveTo(ax-5,ay+5);ctx.lineTo(ax,ay-3);ctx.lineTo(ax+5,ay+5);ctx.fill();}}}
-  if(fH>0&&fH<TOPKM){const y=yOf(fH);ctx.setLineDash([8,6]);ctx.strokeStyle='#ff4d4d';ctx.lineWidth=2;
-    ctx.beginPath();ctx.moveTo(60,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
-    ctx.fillStyle='#ffdddd';ctx.font='bold 15px sans-serif';ctx.fillText(`0°C 線（約 ${fH.toFixed(1)} 公里）`,W-200,y-6);
-    ctx.fillStyle='rgba(255,255,255,.85)';ctx.font='13px sans-serif';ctx.fillText('▲ 高於此線：冰不會融化',W-200,y-24);ctx.fillText('▼ 低於此線：冰會融化',W-200,y+18);}
-  ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,58,GROUND);ctx.font='12px sans-serif';
-  for(let h=0;h<=TOPKM;h+=2){const y=yOf(h);ctx.fillStyle='#fff';ctx.fillText(h+' km',4,y-2);const T=tempAt(h);ctx.fillStyle=T<0?'#a5d8ff':'#ffd8a8';ctx.fillText(Math.round(T)+'°C',4,y+12);}
-  parts.forEach(p=>drawP(p,yOf(p.h)));
-  ctx.fillStyle=groundT>0?'#4a9d4a':'#f5f9ff';ctx.fillRect(0,GROUND,W,H-GROUND);
-  landed.forEach(l=>{ctx.globalAlpha=Math.min(1,l.life);drawP({x:l.x,type:l.type,size:l.size,melt:0,layers:2,rot:0},GROUND+4);ctx.globalAlpha=1;});
-  ctx.fillStyle=groundT>0?'#fff':'#333';ctx.font='bold 15px sans-serif';ctx.fillText(`地面 ${groundT}°C`,8,H-12);
-  if(trial)banner(`🧪 第 ${trial.i+1} 次試驗進行中`,'rgba(47,133,90,.92)');
-  else if($('free').checked)banner('🔓 自由探索（不記錄）','rgba(192,86,33,.92)');
-  if(paused){ctx.fillStyle='rgba(0,0,0,.35)';ctx.fillRect(0,0,W,H);ctx.fillStyle='#fff';ctx.font='bold 28px sans-serif';ctx.fillText('⏸ 已暫停',W/2-60,H/2);}
+
+function drawSnow(x,y,r,rot,a){
+  ctx.save();ctx.translate(x,y);ctx.rotate(rot);ctx.strokeStyle=`rgba(255,255,255,${a})`;ctx.lineWidth=1.35;
+  for(let i=0;i<6;i++){ctx.rotate(Math.PI/3);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-r);ctx.moveTo(0,-r*.55);ctx.lineTo(r*.3,-r*.8);ctx.moveTo(0,-r*.55);ctx.lineTo(-r*.3,-r*.8);ctx.stroke();}
+  ctx.restore();
 }
+function drawP(p,x,y,sc=1){
+  const T=tempAt(p.h||0);
+  if(p.type==='drop'){
+    const r=(1.4+p.size*.82)*sc;
+    if(T<0&&p.h>0){
+      ctx.fillStyle='rgba(147,197,253,.92)';ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();
+      ctx.strokeStyle='rgba(224,242,254,.8)';ctx.lineWidth=.9;ctx.stroke();
+    }else{
+      ctx.fillStyle='#2563eb';ctx.beginPath();
+      if(p.size>1.3&&p.vy<0){ctx.moveTo(x,y-r*1.55);ctx.quadraticCurveTo(x+r*1.1,y+r*.2,x,y+r);ctx.quadraticCurveTo(x-r*1.1,y+r*.2,x,y-r*1.55);}
+      else ctx.arc(x,y,r,0,6.3);
+      ctx.fill();
+      ctx.fillStyle='rgba(191,219,254,.75)';ctx.beginPath();ctx.arc(x-r*.28,y-r*.22,r*.32,0,6.3);ctx.fill();
+    }
+  }else if(p.type==='snow'){
+    drawSnow(x,y,(2.8+p.size*.85)*sc,p.rot,Math.max(.25,1-p.melt*.6));
+  }else{
+    const isH=p.type==='hail',r=(isH?2.6+p.size*.46:2.0+p.size*.48)*sc,m=Math.min(1,p.melt||0);
+    if(isH&&m>.08){ctx.fillStyle=`rgba(59,130,246,${.22+m*.38})`;ctx.beginPath();ctx.arc(x,y+.8,r+1.5,0,6.3);ctx.fill();}
+    const grd=ctx.createRadialGradient(x-r*.32,y-r*.32,r*.1,x,y,r);
+    grd.addColorStop(0,'#ffffff');
+    grd.addColorStop(.65,isH?`rgb(${224-m*70},${240-m*45},255)`:`rgb(${238-m*60},${244-m*45},252)`);
+    grd.addColorStop(1,isH?'#60a5fa':'#94a3b8');
+    ctx.fillStyle=grd;ctx.beginPath();ctx.arc(x,y,r,0,6.3);ctx.fill();
+    if(isH){
+      ctx.strokeStyle='rgba(59,130,246,.52)';ctx.lineWidth=.9;
+      const n=Math.min((p.layers||1)+1,5);
+      for(let i=1;i<n;i++){ctx.beginPath();ctx.arc(x,y,r*i/n,0,6.3);ctx.stroke();}
+      ctx.fillStyle='rgba(255,255,255,.85)';ctx.beginPath();ctx.arc(x-r*.34,y-r*.34,Math.max(1,r*.22),0,6.3);ctx.fill();
+    }
+  }
+}
+
+/* 繪製 2.5D 立體積雨雲（自然花椰菜狀雲塔＋高空雲砧延展＋平坦凝結雲底＋前景半透明雲霧） */
+function drawCloudLayer(fgOnly){
+  const ct=cTopOf(),dk=Math.min(1,U/10*.52+hum/100*.42),anvil=Math.max(0,(U-4)/6);
+  const yBase=yOf(BASE),scW=Math.max(.78,W/700);
+  ctx.save();
+  ctx.beginPath();ctx.rect(RULER_W,0,W-RULER_W,yBase+4);ctx.clip();
+  for(const pf of CLOUD_PUFFS){
+    if(pf.fg!==fgOnly)continue;
+    if(pf.hf>.83&&anvil<=.05&&pf.u<.15||pf.hf>.83&&anvil<=.05&&pf.u>.85)continue;
+    const isAnvil=pf.hf>.80;
+    const spread=isAnvil?(.78+anvil*.42):(.78+.18*Math.sin(Math.PI*Math.min(1,pf.hf*1.4)));
+    const rx=.51+(pf.u-.5)*spread*.84;
+    const ch=BASE+pf.hf*(ct-BASE);
+    const cx=xOf(rx)+Math.sin(t*.22+pf.ph)*4,cy=yOf(ch);
+    const rxRad=pf.rad*(.92+hum/240)*scW*(isAnvil?1.28+anvil*.35:1),ryRad=pf.rad*(.88+hum/260)*scW*(isAnvil?.68:1);
+    const lit=Math.round(250-dk*62-(1-pf.hf)*42),shd=Math.round(lit-44-dk*28);
+    const alpha=fgOnly?(.15+hum/100*.09):(.46+hum/100*.22);
+    ctx.save();ctx.translate(cx,cy);ctx.scale(1,ryRad/rxRad);
+    const cg=ctx.createRadialGradient(-rxRad*.26,-rxRad*.30,rxRad*.08,0,rxRad*.14,rxRad);
+    cg.addColorStop(0,`rgba(${lit},${lit+2},${Math.min(255,lit+8)},${alpha})`);
+    cg.addColorStop(.64,`rgba(${shd+18},${shd+22},${shd+34},${alpha*.92})`);
+    cg.addColorStop(1,`rgba(${shd},${shd+4},${shd+18},0)`);
+    ctx.fillStyle=cg;ctx.beginPath();ctx.arc(0,0,rxRad,0,6.3);ctx.fill();
+    ctx.restore();
+  }
+  if(!fgOnly){
+    const bg=ctx.createLinearGradient(0,yBase-22,0,yBase+4);
+    const bCol=Math.round(136-dk*58);
+    bg.addColorStop(0,`rgba(${bCol},${bCol+6},${bCol+20},0)`);
+    bg.addColorStop(1,`rgba(${bCol-20},${bCol-14},${bCol+4},${.38+hum/100*.22})`);
+    ctx.fillStyle=bg;ctx.fillRect(xOf(.10),yBase-22,xOf(.92)-xOf(.10),26);
+  }
+  ctx.restore();
+}
+
+/* 繪製現實廣域對流氣流流線（低層輻合流入 → 全雲寬多股熱流上升 → 高空雲砧輻散 ＋ 邊緣下沉氣流） */
+function streamPos(k,nCols,h,ct){
+  const baseRx=.17+(nCols===1?.34:(k/(nCols-1))*.68),du=baseRx-.51;
+  const inflow=h<BASE+.7?du*.26*Math.pow(Math.max(0,1-h/(BASE+.7)),1.5):0;
+  const anvil=h>ct*.72?du*(.16+.34*(U/10))*Math.pow((h-ct*.72)/(ct*.28),1.55):0;
+  const wave=.018*Math.sin(h*.85-t*(.95+U*.14)+k*1.85)*Math.min(1,h/BASE);
+  return {x:xOf(baseRx+inflow+anvil+wave),y:yOf(h)};
+}
+function drawAirflow(){
+  if(U<=0)return;
+  const ct=cTopOf(),fH=freezeH(),nCols=Math.min(8,3+Math.floor(U*.55));
+  const h0=.32,h1=ct-.35,alphaBase=.22+U*.042;
+  ctx.save();
+  for(let k=0;k<nCols;k++){
+    const pBot=streamPos(k,nCols,h0,ct),pTop=streamPos(k,nCols,h1,ct);
+    const sg=ctx.createLinearGradient(0,pBot.y,0,pTop.y);
+    const fStop=Math.max(.08,Math.min(.92,(fH-h0)/(h1-h0)));
+    sg.addColorStop(0,`rgba(251,191,36,${alphaBase*.75})`);
+    sg.addColorStop(fStop,`rgba(253,224,71,${alphaBase})`);
+    sg.addColorStop(Math.min(1,fStop+.15),`rgba(125,211,252,${alphaBase})`);
+    sg.addColorStop(1,`rgba(224,242,254,${alphaBase*.45})`);
+    ctx.strokeStyle=sg;ctx.lineWidth=1.3+U*.13;
+    ctx.beginPath();
+    for(let s=0;s<=18;s++){
+      const h=h0+(h1-h0)*(s/18),pt=streamPos(k,nCols,h,ct);
+      if(s===0)ctx.moveTo(pt.x,pt.y);else ctx.lineTo(pt.x,pt.y);
+    }
+    ctx.stroke();
+    const nArr=U>=6?3:2;
+    for(let j=0;j<nArr;j++){
+      const ph=(t*(.11+U*.028)+j/nArr+k*.17)%1;
+      const hc=h0+ph*(h1-h0),hb=Math.max(h0,hc-.55);
+      const p1=streamPos(k,nCols,hb,ct),p2=streamPos(k,nCols,hc,ct);
+      const fade=Math.sin(Math.PI*ph),warm=hc<fH;
+      const col=warm?`rgba(253,224,71,${(.38+U*.045)*fade})`:`rgba(165,243,252,${(.42+U*.045)*fade})`;
+      ctx.strokeStyle=col;ctx.fillStyle=col;ctx.lineWidth=1.8+U*.12;
+      ctx.beginPath();ctx.moveTo(p1.x,p1.y);ctx.lineTo(p2.x,p2.y);ctx.stroke();
+      const ang=Math.atan2(p2.y-p1.y,p2.x-p1.x),asz=4.6+U*.18;
+      ctx.beginPath();
+      ctx.moveTo(p2.x+Math.cos(ang)*2,p2.y+Math.sin(ang)*2);
+      ctx.lineTo(p2.x-Math.cos(ang-.58)*asz,p2.y-Math.sin(ang-.58)*asz);
+      ctx.lineTo(p2.x-Math.cos(ang+.58)*asz,p2.y-Math.sin(ang+.58)*asz);
+      ctx.closePath();ctx.fill();
+    }
+  }
+  if(U>=5){
+    [.095,.925].forEach((rx,si)=>{
+      const ph=(t*(.14+U*.018)+si*.5)%1,hTop=2.8,hBot=.45;
+      const hc=hTop-ph*(hTop-hBot),out=(si===0?-1:1)*Math.pow(ph,2)*.035;
+      const x1=xOf(rx+out*.4),y1=yOf(Math.min(hTop,hc+.45)),x2=xOf(rx+out),y2=yOf(hc);
+      const a=.38*Math.sin(Math.PI*ph);
+      ctx.strokeStyle=ctx.fillStyle=`rgba(148,197,255,${a})`;ctx.lineWidth=1.6;
+      ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+      const ang=Math.atan2(y2-y1,x2-x1);
+      ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-Math.cos(ang-.6)*4.5,y2-Math.sin(ang-.6)*4.5);ctx.lineTo(x2-Math.cos(ang+.6)*4.5,y2-Math.sin(ang+.6)*4.5);ctx.closePath();ctx.fill();
+    });
+  }
+  ctx.restore();
+}
+
+function drawGround(){
+  const gb=gBack(),gf=gFront(),warm=groundT>0;
+  const gg=ctx.createLinearGradient(0,gb,0,gf);
+  if(warm){gg.addColorStop(0,'#2f6f3e');gg.addColorStop(1,'#489e52');}
+  else{gg.addColorStop(0,'#cbd5e1');gg.addColorStop(1,'#f8fafc');}
+  ctx.fillStyle=gg;ctx.fillRect(0,gb,W,gf-gb);
+  ctx.strokeStyle=warm?'rgba(255,255,255,.10)':'rgba(100,116,139,.16)';ctx.lineWidth=1;
+  for(let i=1;i<=2;i++){const y=gb+(gf-gb)*(i/3);ctx.beginPath();ctx.moveTo(RULER_W,y);ctx.lineTo(W,y);ctx.stroke();}
+  ctx.fillStyle=warm?'#365314':'#94a3b8';ctx.fillRect(0,gf,W,H-gf);
+  for(const l of landed){
+    const lx=xOf(l.rx),ly=gb+4+l.z*(gf-gb-7),age=l.maxLife-l.life,al=Math.min(1,l.life*1.2);
+    ctx.save();ctx.globalAlpha=al;
+    if(l.type==='drop'){
+      const rr=2+age*11;ctx.strokeStyle=warm?'rgba(219,234,254,.75)':'rgba(59,130,246,.6)';ctx.lineWidth=1.1;
+      ctx.beginPath();ctx.ellipse(lx,ly,rr,rr*.36,0,0,6.3);ctx.stroke();
+    }else if(l.type==='snow'){
+      drawSnow(lx,ly,2.6+l.size*.5,0,al*.85);
+    }else{
+      const bnc=age<.38?Math.abs(Math.sin(age*16))*Math.exp(-age*6.5)*Math.min(9,2+l.size*.38):0;
+      const sr=l.type==='hail'?2.4+l.size*.4:1.8+l.size*.38;
+      ctx.fillStyle='rgba(15,23,42,.28)';ctx.beginPath();ctx.ellipse(lx,ly+1.5,sr*(1+bnc*.04),sr*.42,0,0,6.3);ctx.fill();
+      drawP({type:l.type,size:l.size,melt:0,layers:2,h:0},lx,ly-bnc,.88+.24*l.z);
+    }
+    ctx.restore();
+  }
+  ctx.fillStyle='rgba(15,23,42,.62)';ctx.beginPath();ctx.roundRect(6,gb+5,96,22,6);ctx.fill();
+  ctx.fillStyle='#fff';ctx.font='bold 13px sans-serif';ctx.fillText(`地面 ${groundT}°C`,13,gb+20);
+}
+
+function banner(txt,col){
+  ctx.save();ctx.font='bold 14px sans-serif';const tw=ctx.measureText(txt).width+22;
+  ctx.fillStyle=col;ctx.beginPath();ctx.roundRect(W-tw-10,8,tw,28,8);ctx.fill();
+  ctx.fillStyle='#fff';ctx.fillText(txt,W-tw+1,27);ctx.restore();
+}
+function draw(){
+  const fH=freezeH(),gb=gBack();
+  const g=ctx.createLinearGradient(0,0,0,gb);
+  g.addColorStop(0,'#0f172a');g.addColorStop(.45,'#1e3a8a');g.addColorStop(1,groundT>0?'#7dd3fc':'#cbd5e1');
+  ctx.fillStyle=g;ctx.fillRect(0,0,W,H);
+  const sun=ctx.createRadialGradient(RULER_W+60,24,10,RULER_W+60,24,W*.55);
+  sun.addColorStop(0,'rgba(255,255,255,.14)');sun.addColorStop(1,'rgba(255,255,255,0)');
+  ctx.fillStyle=sun;ctx.fillRect(RULER_W,0,W-RULER_W,gb);
+
+  drawCloudLayer(false);
+  drawAirflow();
+
+  for(const p of parts)if(p.z<.52)drawP(p,xOf(p.rx),yOf(p.h),.82+.32*p.z);
+  drawCloudLayer(true);
+  for(const p of parts)if(p.z>=.52)drawP(p,xOf(p.rx),yOf(p.h),.82+.32*p.z);
+
+  if(fH>0&&fH<TOPKM){
+    const y=yOf(fH);ctx.save();
+    ctx.setLineDash([7,5]);ctx.strokeStyle='#f87171';ctx.lineWidth=2;
+    ctx.beginPath();ctx.moveTo(RULER_W,y);ctx.lineTo(W,y);ctx.stroke();ctx.setLineDash([]);
+    const lbl=`0°C 線（約 ${fH.toFixed(1)} km）`;ctx.font='bold 13px sans-serif';
+    const lw=ctx.measureText(lbl).width+14,lx=W-lw-8;
+    ctx.fillStyle='rgba(127,29,29,.82)';ctx.beginPath();ctx.roundRect(lx,Math.max(4,y-22),lw,20,5);ctx.fill();
+    ctx.fillStyle='#fecaca';ctx.fillText(lbl,lx+7,Math.max(18,y-8));
+    if(y>42&&y<gb-24){
+      ctx.font='bold 11.5px sans-serif';ctx.shadowColor='rgba(15,23,42,.9)';ctx.shadowBlur=4;
+      ctx.fillStyle='#e0f2fe';ctx.fillText('▲ 0°C 以下：結冰／增長區',lx+2,y-27);
+      ctx.fillStyle='#fed7aa';ctx.fillText('▼ 0°C 以上：融化區',lx+2,y+15);
+      ctx.shadowBlur=0;
+    }
+    ctx.restore();
+  }
+
+  ctx.fillStyle='rgba(15,23,42,.58)';ctx.fillRect(0,0,RULER_W,gb);
+  ctx.strokeStyle='rgba(255,255,255,.14)';ctx.beginPath();ctx.moveTo(RULER_W,0);ctx.lineTo(RULER_W,gb);ctx.stroke();
+  ctx.font='11px sans-serif';
+  for(let h=0;h<=TOPKM;h+=2){
+    const y=yOf(h);
+    ctx.strokeStyle='rgba(255,255,255,.28)';ctx.beginPath();ctx.moveTo(RULER_W-5,y);ctx.lineTo(RULER_W,y);ctx.stroke();
+    if(h>0){ctx.fillStyle='#f1f5f9';ctx.fillText(h+' km',5,y-2);const T=tempAt(h);ctx.fillStyle=T<0?'#93c5fd':'#fed7aa';ctx.fillText(Math.round(T)+'°C',5,y+11);}
+  }
+
+  drawGround();
+  if(trial)banner(`🧪 第 ${trial.i+1} 次試驗進行中`,'rgba(22,101,52,.92)');
+  else if($('free').checked)banner('🔓 自由探索（不記錄）','rgba(194,65,12,.92)');
+  if(paused){
+    ctx.fillStyle='rgba(15,23,42,.45)';ctx.fillRect(0,0,W,H);
+    ctx.fillStyle='#fff';ctx.font='bold 24px sans-serif';ctx.fillText('⏸ 已暫停',W/2-52,H/2);
+  }
+}
+
 function updCounts(){
   ['Rain','Snow','Graupel','Hail'].forEach(k=>$('c'+k).textContent=counts[k.toLowerCase()]);
   $('maxHail').textContent=maxHail?`${maxHail.toFixed(0)} 毫米`:'—';$('maxLay').textContent=maxLay?maxLay+' 層':'—';
-  if(trial){$('tBar').style.width=(trial.el/TRIAL_DUR*100)+'%';$('tStatus').textContent=`第 ${trial.i+1} 次：${Math.round(trial.el/TRIAL_DUR*100)}%`;}
+  if(trial){$('tBar').style.width=(trial.el/TRIAL_DUR*100)+'%';$('tStatus').textContent=`第 ${trial.i+1} 次 ${Math.round(trial.el/TRIAL_DUR*100)}%`;$('tStatus').className='status-pill run';}
 }
+
+/* 3D 半剖面冰雹視覺化（外殼立體球面＋真實乾濕增長透明／白色冰層＋霰核心） */
 function drawCut(){
-  const c=$('cut').getContext('2d');c.clearRect(0,0,160,160);
-  if(!lastHail){$('cutText').innerHTML='冰雹落地後，這裏會顯示它的切面。';return;}
-  const n=Math.max(2,Math.min(lastHail.layers,10));
-  for(let i=n;i>=1;i--){c.fillStyle=i%2?'rgba(240,248,255,.95)':'rgba(170,205,240,.9)';c.beginPath();c.arc(80,80,70*i/n,0,7);c.fill();}
-  c.fillStyle='#555';c.beginPath();c.arc(80,80,5,0,7);c.fill();
-  $('cutText').innerHTML=`直徑約 <b>${lastHail.size.toFixed(0)} 毫米</b>，<b>${lastHail.layers}</b> 層冰。每一層代表被<b>帶上高空一次</b>。`;
+  const cvc=$('cut'),c=cvc.getContext('2d');c.clearRect(0,0,200,200);
+  if(!lastHail){
+    c.save();c.strokeStyle='rgba(148,163,184,.4)';c.setLineDash([5,5]);c.lineWidth=2;
+    c.beginPath();c.arc(100,100,62,0,6.3);c.stroke();c.setLineDash([]);
+    c.fillStyle='rgba(203,213,225,.55)';c.font='13px sans-serif';c.textAlign='center';c.fillText('等待冰雹落地',100,105);c.restore();
+    $('cutText').innerHTML='冰雹落地後，這裏會以 <b>3D 半剖面</b>顯示它的洋蔥狀透明層與白色層。';return;
+  }
+  const n=Math.max(2,Math.min(lastHail.layers,9)),R=74,cx=100,cy=96;
+  c.save();
+  c.fillStyle='rgba(0,0,0,.38)';c.beginPath();c.ellipse(cx,180,54,10,0,0,6.3);c.fill();
+  const shell=c.createRadialGradient(cx-26,cy-28,8,cx,cy,R+8);
+  shell.addColorStop(0,'#f8fafc');shell.addColorStop(.65,'#93c5fd');shell.addColorStop(1,'#1e3a8a');
+  c.fillStyle=shell;c.beginPath();c.arc(cx,cy,R+7,0,6.3);c.fill();
+  const rings=lastHail.rings||[];
+  for(let i=n;i>=1;i--){
+    const ri=R*(i/n),tType=rings[i-1]||(i%2?'white':'clear'),isWhite=tType==='white';
+    const rg=c.createRadialGradient(cx-ri*.22,cy-ri*.22,ri*.05,cx,cy,ri);
+    if(isWhite){rg.addColorStop(0,'#ffffff');rg.addColorStop(1,'#dbeafe');}
+    else{rg.addColorStop(0,'#bae6fd');rg.addColorStop(.7,'#60a5fa');rg.addColorStop(1,'#2563eb');}
+    c.fillStyle=rg;c.beginPath();c.arc(cx,cy,ri,0,6.3);c.fill();
+    c.strokeStyle=isWhite?'rgba(148,163,184,.45)':'rgba(191,219,254,.65)';c.lineWidth=1;c.stroke();
+    if(isWhite&&ri>14){
+      c.fillStyle='rgba(255,255,255,.78)';
+      for(let b=0;b<6+i*2;b++){const a=b*2.39+i,br=ri*(.82+(b%3)*.05);c.beginPath();c.arc(cx+Math.cos(a)*br,cy+Math.sin(a)*br,1.2,0,6.3);c.fill();}
+    }
+  }
+  c.fillStyle='#f8fafc';c.beginPath();c.arc(cx,cy,Math.max(7,R/n*.75),0,6.3);c.fill();
+  c.strokeStyle='#94a3b8';c.lineWidth=1;c.stroke();
+  const gl=c.createLinearGradient(cx-R,cy-R,cx+R*.3,cy+R*.3);
+  gl.addColorStop(0,'rgba(255,255,255,.42)');gl.addColorStop(.45,'rgba(255,255,255,.06)');gl.addColorStop(1,'rgba(255,255,255,0)');
+  c.fillStyle=gl;c.beginPath();c.arc(cx,cy,R+6,0,6.3);c.fill();
+  c.restore();
+  $('cutText').innerHTML=`直徑約 <b>${lastHail.size.toFixed(0)} 毫米</b>｜共 <b>${lastHail.layers}</b> 層冰<br><span style="color:#64748b">⚪ 白色層：高空快結冰困住空氣<br>🔵 透明層：較暖處慢結冰</span>`;
 }
 function explain(){
-  const fH=freezeH();let s='';
-  if(U>=6)s=`🌬️ 上升氣流<b>很強</b>：冰粒怎樣在雲中<b>上上落落</b>？冰雹落經 0°C 線（約 ${fH.toFixed(1)} 公里）以下時有沒有融化？`;
-  else if(U>=4)s=`🌬️ 上升氣流<b>中等</b>：冰粒能長多大？是霰還是冰雹？`;
-  else s=`🌬️ 上升氣流<b>很弱</b>：水滴能被帶到 0°C 以下的高空嗎？`;
-  if(groundT>=30)s+=`<br>🌡️ 地面很熱，0°C 線很高，小冰粒容易在落下途中融化。`;
-  if(hum<30)s+=`<br>💧 水氣很少，雲裏的水滴也很少。`;
-  $('explain').innerHTML=s;
+  const fH=freezeH(),items=[];
+  if(U>=6)items.push(`🌬️ <b>多股強烈上升氣流</b>遍佈雲底至雲頂，觀察冰粒如何在不同氣流柱間<b>多次上落循環</b>增厚。`);
+  else if(U>=4)items.push(`🌬️ <b>中等上升氣流</b>能把水滴帶過 0°C 線結成霰，留意它們能否托住長大成 ≥5 毫米的冰雹。`);
+  else items.push(`🌬️ <b>上升氣流很弱</b>（或無），留意水滴能否升至 0°C 線（約 ${Math.max(0,fH).toFixed(1)} km）以上結冰。`);
+  if(groundT>=28)items.push(`🌡️ 地面達 <b>${groundT}°C</b>（0°C 線高約 ${fH.toFixed(1)} km），觀察小冰粒落下時是否融化成雨，大冰雹能否生還落地。`);
+  else if(groundT<=5)items.push(`🌡️ 地面氣溫很低（<b>${groundT}°C</b>），0°C 線貼近地面，留意霰與冰雹落地的比例。`);
+  else items.push(`💧 目前水氣為 <b>${hum}%</b>，留意雲中過冷水滴密度對冰雹增長大小的影響。`);
+  $('explain').innerHTML=items.map(s=>`<div class="obs-item">${s}</div>`).join('');
 }
 
 /* ================= D 階段：試驗 ================= */
@@ -888,22 +1285,24 @@ function trialParams(i){const p={...S.ctrl};p[S.iv]=+S.vals[i];return p;}
 function startTrial(i){
   if(S.trials[i])snapshot(`重做第 ${i+1} 次試驗前`);
   $('free').checked=false;const p=trialParams(i);setSliders(p.T,p.U,p.W);resetSim();
-  trial={i,el:0,sid:S.id};paused=false;$('bPause').textContent='⏸ 暫停';lockSliders();renderTrials();
+  trial={i,el:0,sid:S.id};paused=false;$('bPause').textContent='⏸ 暫停';
+  $('tStatus').className='status-pill run';lockSliders();renderTrials();syncSkySize();
 }
 function finishTrial(){
   const i=trial.i;if(!S||trial.sid!==S.id){trial=null;return;}
   S.trials[i]={v:+S.vals[i],c:{...counts},max:counts.hail?+maxHail.toFixed(1):0,lay:maxLay,note:(S.trials[i]&&S.trials[i].note)||''};
   trial=null;save();lockSliders();refreshAll();
   const nxt=S.vals.findIndex((v,j)=>v!==''&&!S.trials[j]);
-  $('tStatus').textContent=`第 ${i+1} 次完成 ✓`+(nxt>=0?`，請進行第 ${nxt+1} 次`:'，全部完成！');$('tBar').style.width='100%';
+  $('tStatus').className='status-pill';
+  $('tStatus').textContent=nxt>=0?`#${i+1} 完成 ✓ → 待做 #${nxt+1}`:'全部試驗完成 ✓';$('tBar').style.width='100%';
   toast(nxt>=0?`✅ 第 ${i+1} 次試驗完成，數據已儲存。`:'🎉 全部試驗完成！請按「下一步」記錄觀察。');
 }
 function renderTrials(){
-  if(!S||!S.iv){$('trialList').innerHTML='<small>請先完成 P 階段的規劃。</small>';return;}
+  if(!S||!S.iv){$('trialList').innerHTML='<small style="color:#64748b;grid-column:1/-1">請先完成 P 階段的規劃。</small>';return;}
   $('trialList').innerHTML=S.vals.map((v,i)=>v===''?'':
-    `<div class="trow"><span>第 ${i+1} 次：<b>${fmtV(S.iv,v)}</b> ${S.trials[i]?'✅':''}${trial&&trial.i===i?' ⏳':''}</span>
+    `<div class="trow ${trial&&trial.i===i?'running':''}"><span>#${i+1}：<b>${fmtV(S.iv,v)}</b>${S.trials[i]?' ✅':''}${trial&&trial.i===i?' ⏳':''}</span>
       <button class="btn sm ${S.trials[i]?'bG':'bD'}" data-t="${i}" ${trial?'disabled':''}>${S.trials[i]?'重做':'▶ 開始'}</button></div>`).join('')+
-    `<small style="color:#4a5568">改變：${IV[S.iv].name}｜不變：${Object.keys(S.ctrl).filter(k=>k!==S.iv).map(k=>IV[k].name+' '+fmtV(k,S.ctrl[k])).join('、')}</small>`;
+    `<div class="iv-summary">🔄 改變：<b>${IV[S.iv].name}</b>｜🔒 不變：${Object.keys(S.ctrl).filter(k=>k!==S.iv).map(k=>IV[k].name+' '+fmtV(k,S.ctrl[k])).join('、')}</div>`;
   document.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{const i=+b.dataset.t;
     if(S.trials[i]&&!confirm(`重做第 ${i+1} 次試驗會取代舊數據（可按「復原」取回），確定嗎？`))return;startTrial(i);});
 }
@@ -1127,8 +1526,12 @@ let last=performance.now(),frame=0;
 function loop(now){
   const dt=Math.min(.05,(now-last)/1000);last=now;
   if(S&&view==='D'&&stepsOf('D')[0].classList.contains('open')&&!document.hidden){
-    if(!paused){const n=+$('speed').value;for(let k=0;k<n;k++){step(dt);if(!trial&&k>0&&!$('free').checked)break;}}
-    draw();if(++frame%8===0)updCounts();
+    syncSkySize();
+    if(!paused){
+      const n=+$('speed').value,wasTrial=!!trial;
+      for(let k=0;k<n;k++){step(dt);if(wasTrial&&!trial)break;if(!wasTrial&&!$('free').checked&&k>=Math.max(1,Math.floor(n*.6)))break;}
+    }
+    draw();if(++frame%4===0)updCounts();
   }
   requestAnimationFrame(loop);
 }
